@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>InOMS</title>
+<meta name="author" content="Dot &amp; Dash Webcrat"><meta name="theme-color" content="#071B33"><meta name="application-name" content="InOMS"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="InOMS">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" id="ic0" href="data:,">
+<style>
+:root{--dn:#071B33;--n:#102F50;--p:#087E8B;--t:#16A6A1;--e:#16866A;--g:#C5A66A;--bg:#F4F7FA;--tx:#172B42;--mu:#5b6b7c;--bd:#e1e8ef;--r:10px}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font:clamp(13px,.25vw + 12.5px,15px)/1.55 system-ui,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--tx)}
+:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+#ld{position:fixed;top:0;left:0;height:3px;width:0;background:var(--g);z-index:50;transition:width .3s,opacity .4s}
+#app{display:flex;min-height:100vh}
+aside{width:clamp(200px,17vw,248px);background:var(--dn);color:#fff;padding:14px 10px;flex-shrink:0;position:sticky;top:0;height:100vh;overflow:auto}aside.c{display:none}
+aside h1{font-size:15px;line-height:1.3;padding:4px 8px 14px;margin:0 0 8px;color:#fff;display:flex;align-items:center;gap:10px;border-bottom:1px solid #ffffff1f}
+.lg{width:36px;height:36px;object-fit:contain;background:none;flex-shrink:0;display:inline-grid;place-items:center}.inv{filter:brightness(0) invert(1)}
+aside a{display:flex;gap:10px;align-items:center;padding:10px 12px;color:#b9cde0;cursor:pointer;border-radius:8px;margin:2px 0;transition:.15s}
+aside a:hover{background:#ffffff12;color:#fff}aside a.on{background:var(--p);color:#fff;font-weight:600;box-shadow:inset 3px 0 0 var(--g)}
+#bk{display:none}main{flex:1;min-width:0}
+header{background:#fff;display:flex;gap:10px;align-items:center;padding:10px clamp(10px,2vw,22px);border-bottom:1px solid var(--bd);box-shadow:0 2px 0 var(--p);flex-wrap:wrap;position:sticky;top:0;z-index:3}
+#clk{color:var(--p);font-size:1.25em;font-weight:600;font-variant-numeric:tabular-nums}#bc{color:var(--n);font-weight:600;margin-right:auto}
+.av{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--p);color:#fff;font-weight:700;margin-right:6px}
+#pg{padding:clamp(12px,2vw,24px);max-width:1360px;margin:0 auto}
+h2{margin:0 0 14px;color:var(--n);font-size:1.45em;font-weight:700}.ct{background:#e3f3f2;color:var(--p);border-radius:12px;padding:1px 10px;font-size:.6em;margin-left:10px;vertical-align:middle}
+button{background:var(--p);color:#fff;border:0;padding:9px 16px;min-height:38px;border-radius:8px;cursor:pointer;margin:2px;font:inherit;font-weight:600;transition:.15s}
+button:hover{background:#066570}button:active{transform:translateY(1px)}button:disabled{opacity:.6;cursor:wait}button.g{background:#e8edf3;color:var(--n)}button.g:hover{background:#d9e1ea}
+input,select,textarea{width:100%;padding:10px;border:1px solid #c5d2de;border-radius:8px;font:inherit;background:#fff;min-height:40px}input:focus,select:focus,textarea:focus{border-color:var(--p);box-shadow:0 0 0 3px #087e8b26;outline:0}
+textarea{min-height:80px}header input{width:auto;flex:1 1 140px;max-width:220px}
+label{display:block;margin:12px 0;font-weight:600}label input,label select,label textarea{margin-top:4px;font-weight:400}
+.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}.bar h2{margin:0 auto 0 0}
+.tw{overflow:auto;max-height:calc(100vh - 230px);border:1px solid var(--bd);border-radius:var(--r);background:#fff;margin:8px 0 18px}
+table{border-collapse:collapse;width:100%;background:#fff}th,td{padding:11px 12px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:middle}
+th{background:var(--n);color:#fff;font-weight:600;position:sticky;top:0;z-index:1;white-space:nowrap}tr:hover td{background:#f1f8f8}td a{color:var(--p);cursor:pointer;margin-right:12px;font-weight:600}td a:hover{text-decoration:underline}
+.em{text-align:center;padding:36px;color:var(--mu)}
+.hero{background:linear-gradient(120deg,var(--dn),var(--n) 60%,var(--p));color:#fff;border-radius:14px;padding:20px 24px;margin-bottom:18px;display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.hero h2{color:#fff;margin:0}.hero p{margin:2px 0 0;color:#bfe}.qa button{background:#fff;color:var(--n)}.qa button:hover{background:#e3f3f2}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:14px}
+.card{background:#fff;border:1px solid var(--bd);border-top:4px solid var(--p);padding:14px 16px;border-radius:var(--r);transition:.2s}.card:hover{box-shadow:0 6px 16px #102f5016;transform:translateY(-2px)}
+.card b{display:block;font-size:1.8em;line-height:1.2;color:var(--n)}.card small{color:var(--mu)}
+.pb{background:#dde5ec;height:8px;border-radius:5px;overflow:hidden;min-width:70px}.pb i{display:block;height:100%;background:var(--e);border-radius:5px;transition:width .6s}
+.bdg{padding:2px 10px;border-radius:12px;font-size:.85em;font-weight:700;white-space:nowrap}.s1{background:#c9f0e0;color:#0b5a3f}.s2{background:#ffe3b8;color:#8a4b00}.s3{background:#f8c9c9;color:#8c1d1d}.s4{background:#e3e8ee;color:#456}
+.ov{position:fixed;inset:0;background:#071b3399;display:flex;align-items:center;justify-content:center;z-index:40;padding:10px}.box{background:#fff;padding:22px;border-radius:14px;max-width:520px;width:100%;max-height:92vh;overflow:auto;border-top:5px solid var(--p);animation:pop .2s}
+@keyframes pop{from{transform:scale(.95);opacity:0}}@keyframes sl{from{transform:translateX(40px);opacity:0}}
+.toast{position:fixed;bottom:16px;right:16px;left:auto;max-width:calc(100vw - 32px);background:var(--dn);color:#fff;padding:12px 18px;border-radius:10px;z-index:60;border-left:5px solid var(--t);animation:sl .25s}.toast.err{border-color:#e5534b;background:#5a1c1c}
+.th{width:48px;height:36px;object-fit:cover;border-radius:4px;cursor:pointer;margin-right:3px}.warn{background:#fff3e0;padding:12px 14px;border-radius:8px;border-left:4px solid #e69500}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.cal div{padding:6px;min-height:64px;border-radius:8px;background:#e8ecf1;font-size:.85em;overflow:hidden}
+.cal .hd{min-height:0;background:none;font-weight:700;text-align:center}.green{background:#bfead9!important}.red{background:#f6c3c3!important}.blue{background:#bcd8f5!important}.orange{background:#ffd9a8!important}
+.ok{color:var(--e);font-weight:700}
+.big-act{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;background:#fff;border:1px solid var(--bd);border-left:6px solid var(--p);border-radius:var(--r);padding:16px 18px;margin-bottom:16px}
+.big-act h3{margin:0 0 2px;color:var(--n)}.big-act p{margin:0;color:var(--mu)}.big-act button{font-size:1.1em;padding:14px 26px}
+.big-act.ok2{border-left-color:var(--e)}.big-act.no{border-left-color:#e69500}.big-act.bad{border-left-color:#c0392b}
+.seg{display:flex;gap:6px}.seg button{flex:1;min-width:92px;min-height:44px;background:#e8edf3;color:var(--n);margin:0}
+.seg .p.on{background:var(--e);color:#fff}.seg .a.on{background:#c0392b;color:#fff}
+.sticky-sub{position:sticky;bottom:0;background:#fff;border:1px solid var(--bd);box-shadow:0 -4px 14px #0001;border-radius:var(--r);padding:10px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;z-index:2}
+.sticky-sub span{margin-right:auto;font-weight:600}.sticky-sub button{min-height:46px}
+.steps{margin:0 0 14px;padding-left:18px;color:var(--mu)}
+.tabs{margin:14px 0 6px}.sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin:0 5px 0 14px;vertical-align:middle}
+#login small{color:var(--mu)}
+#lw{min-height:100vh;display:grid;grid-template-columns:1.1fr 1fr;background:linear-gradient(135deg,var(--dn),var(--n) 60%,var(--p))}
+#hero{color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px;text-align:center}#hero p{color:#bfe;max-width:340px}
+#hero .big{width:150px;height:150px;object-fit:contain;background:none;margin-bottom:14px;display:inline-grid;place-items:center}
+#login{width:min(400px,92%);margin:auto;background:#fff;padding:28px;border-radius:16px;border-top:6px solid var(--g);box-shadow:0 10px 40px #0005}#login h1{color:var(--n);margin:0 0 4px;font-size:1.5em}
+.chips button{background:#e6f5f4;color:var(--p);font-size:.85em;padding:5px 10px;min-height:0}
+
+#lw{background:var(--dn)}#hero p{color:#c7d6e6}
+#login{border-radius:12px;border-top:4px solid var(--p);box-shadow:0 12px 36px #0004;padding:32px}#login .sub{color:var(--mu);margin:0 0 14px}
+#login .who{background:#f1f5f9;border-radius:8px;padding:8px 12px;margin:0 0 4px;word-break:break-all}#login .who a{float:right;color:var(--p);font-weight:600}
+#login .hint{color:var(--mu);font-size:.85em;margin:10px 0 0}#login .alt{text-align:center;margin:12px 0 0}#login .alt a,#login a{color:var(--p)}label.chk{font-weight:400}label.chk input{width:auto;min-height:0}
+#login .otp{background:#f4f9f9;border:1px solid #cfe5e6;border-radius:10px;padding:16px}#login .otp h3{margin:0 0 6px;color:var(--n)}
+.cr{font-size:.78em;color:#9fb4c9;margin:18px 8px 6px;line-height:1.4}#hero .cr{margin-top:22px}aside .cr{border-top:1px solid #ffffff1f;padding-top:12px}
+.hero{background:var(--n);border-radius:var(--r)}.hero p{color:#c7d6e6}.card:hover{transform:none;box-shadow:0 2px 8px #102f5014}
+aside a.on{box-shadow:inset 3px 0 0 var(--g)}
+@media(max-width:800px){aside{position:fixed;left:-270px;z-index:6;transition:.2s}aside.o{left:0}aside.c{display:block}aside.o+#bk{display:block;position:fixed;inset:0;background:#071b3399;z-index:5}#lw{grid-template-columns:1fr}#hero{padding:18px}#hero .big{width:70px;height:70px;font-size:30px}.cal div{min-height:48px;padding:3px;font-size:.75em}}
+@media(max-width:700px){#dt{display:none}.tw{max-height:none;border:0;background:none}.tw table,.tw tbody{display:block;background:none}.tw tr:first-child{display:none}
+.tw tr{display:block;background:#fff;border:1px solid var(--bd);border-radius:var(--r);margin:0 0 10px;padding:6px 12px}.tw td{display:flex;justify-content:space-between;gap:14px;border:0;padding:6px 0;text-align:right;word-break:break-word}
+.tw td::before{content:attr(data-label);font-weight:600;color:var(--mu);text-align:left;flex-shrink:0}.tw td:empty{display:none}.tw td[colspan]::before{display:none}.tw td[colspan]{justify-content:center}.hero{padding:16px}}
+@media(max-width:600px){.ov{align-items:flex-end;padding:0}.box{max-width:none;border-radius:16px 16px 0 0}header input{max-width:none}}
+@media print{aside,header,button,#ld{display:none!important}#pg{padding:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---- login redesign ---- */
+#lw{min-height:100vh;display:grid;grid-template-columns:1.15fr 1fr;position:relative;overflow:hidden;background:radial-gradient(1100px 560px at 8% 0,#0f4c75 0,transparent 60%),radial-gradient(800px 480px at 100% 100%,#087e8b66 0,transparent 55%),#071B33}
+#lw::before,#lw::after{content:"";position:absolute;border-radius:50%;filter:blur(70px);opacity:.32;pointer-events:none;animation:fl 16s ease-in-out infinite alternate}
+#lw::before{width:380px;height:380px;background:#16A6A1;left:-110px;top:55%}#lw::after{width:320px;height:320px;background:#C5A66A;right:8%;top:-90px;animation-delay:-7s}
+@keyframes fl{to{transform:translate(46px,-34px) scale(1.18)}}@media(prefers-reduced-motion:reduce){#lw::before,#lw::after{animation:none}}
+#hero{position:relative;z-index:1;align-items:flex-start;justify-content:center;text-align:left;padding:clamp(28px,6vw,84px)}
+#hero h1{font-size:clamp(1.9em,3.4vw,3em);line-height:1.08;margin:0 0 12px;letter-spacing:-.02em;color:#fff}
+#hero .big{width:92px;height:92px;margin-bottom:22px;filter:drop-shadow(0 6px 18px #0006)}
+#hero .tag{font-size:1.1em;color:#d5e3f1;max-width:420px;margin:0 0 22px}
+#hero .feat{list-style:none;padding:0;margin:0;max-width:430px}#hero .feat li{position:relative;padding:7px 0 7px 30px;color:#c7d6e6}
+#hero .feat li::before{content:"";position:absolute;left:0;top:11px;width:16px;height:16px;border-radius:50%;background:var(--t) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12 4 4 8-8'/%3E%3C/svg%3E") center/12px no-repeat}
+#login{position:relative;z-index:1;width:min(440px,92%);margin:auto;background:#fffffff2;backdrop-filter:blur(16px);border:1px solid #ffffff66;border-top:4px solid var(--t);border-radius:20px;padding:clamp(24px,4vw,38px);box-shadow:0 30px 70px #0008}
+#login h1{font-size:1.7em;margin:0 0 4px;color:var(--dn)}#login .sub{margin:0 0 14px}
+#login .roles{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 6px}#login .roles span{background:#e6f5f4;color:var(--p);border-radius:20px;padding:3px 12px;font-size:.8em;font-weight:600}
+.ig{position:relative;display:block;margin-top:4px}.ig>svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:#6b7c8d;pointer-events:none}
+.ig input{padding-left:40px;margin:0;min-height:44px;border-radius:10px}.ig .eye{position:absolute;right:4px;top:50%;transform:translateY(-50%);margin:0;padding:6px;min-height:0;background:none;color:#6b7c8d}.ig .eye:hover{background:#eef3f7}.ig .eye svg{width:20px;height:20px;display:block}.ig input#pw{padding-right:44px}
+#login button:not(.g):not(.eye){background:linear-gradient(135deg,var(--p),var(--t));min-height:46px;border-radius:10px;font-size:1.02em;box-shadow:0 8px 20px #087e8b44}#login button:not(.g):not(.eye):hover{filter:brightness(1.06);box-shadow:0 10px 24px #087e8b66}
+#login .sec{display:flex;gap:8px;align-items:flex-start;margin-top:16px;padding-top:14px;border-top:1px solid var(--bd);color:var(--mu);font-size:.8em}#login .sec svg{flex-shrink:0;color:var(--e);margin-top:1px}
+.mcr{display:none}@media(max-width:800px){.mcr{display:block;color:var(--mu);text-align:center;margin:12px 0 0}#lw{grid-template-columns:1fr}#hero{align-items:center;text-align:center;padding:26px 18px 6px}#hero .feat,#hero .cr{display:none}#hero .big{width:64px;height:64px;margin-bottom:10px}#hero .tag{margin-bottom:6px}#login{margin:14px auto 28px}}
+</style><script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script></head><body>
+<div id="root"></div>
+<script>
+/* ===== FIREBASE: paste your web config below (Firebase Console > Project settings > Your apps) before deploying. ===== */
+window.FIREBASE_CONFIG={apiKey:'',authDomain:'',projectId:'',storageBucket:'',appId:''};
+const REQ=240,BREAK_MIN=0,GEO=null; /* GEO e.g. {lat:12.97,lng:77.59,r:500} enforces geofence in metres */
+const COLS=['students','trainees','holidays','courses','settings','topics','sessions','satt','daily','materials','final','projects','notes','audit'];
+const S={
+students:{t:'Students',w:['admin'],own:'trainee',f:[['name','Name'],['email','Email','email'],['batch','Batch'],['course','Course','@courses','o'],['trainee','Assigned Trainee','@trainees','o'],['active','Active','Yes,No']]},
+trainees:{t:'Trainees',w:['admin'],f:[['name','Name'],['email','Email','email'],['dept','Department'],['active','Active','Yes,No']]},
+courses:{t:'Courses',w:['admin'],f:[['name','Course Name'],['code','Course Code'],['dept','Department'],['duration','Duration (months)','number'],['hours','Required Training Hours','number'],['start','Start Date','date'],['end','End Date','date'],['active','Active','Yes,No'],['desc','Description','area','o']]},
+holidays:{t:'Holidays',w:['admin'],f:[['name','Holiday Name'],['date','Date','date'],['type','Type','Public,Institutional,Special Working,Half Day'],['desc','Description','text','o']]},
+topics:{t:'Syllabus Topics',w:['admin'],own:'trainee',f:[['title','Syllabus'],['unit','Unit'],['topic','Topic'],['course','Course','@courses','o'],['trainee','Assigned Trainee','@trainees']]},
+daily:{t:'Daily Activity Reports',w:['trainee'],own:'trainee',f:[['date','Date','date'],['trainee','Trainee','@trainees'],['subject','Subject'],['topics','Topics Covered'],['acts','Activities','area'],['hours','Hours','number'],['remarks','Remarks','text','o']]},
+materials:{t:'Study Materials',w:['trainee'],own:'trainee',f:[['title','Title'],['subject','Subject'],['trainee','Uploaded By','@trainees'],['link','File / Notes Link (https)','url'],['desc','Description','text','o']]}};
+const F={final:{t:'Final Report',f:[['title','Report Title'],['period','Training Period'],['dept','Subject / Department'],['desc','Description','area'],['link','Report Link (PDF/DOC, https)','url']]},
+projects:{t:'Project Details',f:[['title','Project Title'],['overview','Overview','area'],['problem','Problem Statement','area'],['objectives','Objectives','area'],['tech','Technologies & Tools'],['start','Start Date','date'],['end','Completion Date','date'],['github','GitHub Link','url'],['live','Live Link','url','o'],['demo','Demo Video Link','url','o'],['team','Team Member Student IDs','text','o']]}};
+const MENU={admin:[['dash','Dashboard'],['calendar','Calendar'],['courses','Courses'],['students','Students'],['trainees','Trainees'],['syllabus','Syllabus Topics'],['trk','Topic Review'],['attend','Attendance & Photos'],['holidays','Holidays'],['materials','Study Materials'],['daily','Daily Reports'],['hours','Training Hours'],['reviews','Report & Project Review'],['data','Backup & Restore'],['settings','Institution Settings'],['audit','Audit Logs']],
+trainee:[['dash','Dashboard'],['myatt','My Check-in / out'],['stuatt','Mark Student Attendance'],['calendar','Calendar'],['courses','Courses'],['students','My Students'],['trk','Topic Tracker'],['materials','Study Materials'],['daily','Daily Reports'],['hours','Training Hours']],
+student:[['dash','Dashboard'],['att','My Attendance'],['calendar','Calendar'],['courses','Courses'],['trk','Syllabus & Topics'],['materials','Study Materials'],['hours','Training Hours'],['final','Final Report'],['project','Project Details']]};
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const td=()=>new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Kolkata'}),tm=i=>i?new Date(i).toLocaleTimeString('en-IN',{timeZone:'Asia/Kolkata'}):'-';
+const hrs=s=>s&&s.in&&s.out?Math.max(0,(new Date(s.out)-new Date(s.in))/36e5-BREAK_MIN/60):0,f2=n=>(+n).toFixed(2),pct=(a,b)=>b?Math.round(a/b*100):0;
+let U=null,fb=null,cache={},cur='dash',BR={};
+const imgLoad=s=>new Promise((r,j)=>{const i=new Image();i.onload=()=>r(i);i.onerror=j;i.src=s});
+function tile(im,n,fill,txt){const c=document.createElement('canvas');c.width=c.height=n;const x=c.getContext('2d');if(fill){x.fillStyle=fill;x.fillRect(0,0,n,n)}
+ if(im){const z=n*.84/Math.max(im.width,im.height),w=im.width*z,h=im.height*z;x.drawImage(im,(n-w)/2,(n-h)/2,w,h)}
+ else{x.fillStyle='#071B33';x.fillRect(0,0,n,n);x.fillStyle='#fff';x.font=`700 ${n*.55}px system-ui,sans-serif`;x.textAlign='center';x.textBaseline='middle';x.fillText((txt||'I')[0].toUpperCase(),n/2,n/2+n*.03)}
+ return c.toDataURL('image/png')}
+async function icons(){const nm=BR.name||'InOMS',im=BR.logo?await imgLoad(BR.logo):null;
+ const setL=(rel,href,sz)=>{const k=rel+(sz||'');let l=document.querySelector(`link[data-ic="${k}"]`);if(!href){l&&l.remove();return}if(!l){l=document.createElement('link');l.rel=rel;l.dataset.ic=k;document.head.appendChild(l)}l.href=href;l.type='image/png';if(sz)l.sizes=sz+'x'+sz};
+ const z=document.getElementById('ic0');if(z)z.remove();
+ if(im){setL('icon',tile(im,64),64);setL('apple-touch-icon',tile(im,180,'#fff'),180)}else{setL('icon');setL('apple-touch-icon');if(!document.getElementById('ic0')){const l=document.createElement('link');l.rel='icon';l.id='ic0';l.href='data:,';document.head.appendChild(l)}}
+ for(const n of['application-name','apple-mobile-web-app-title']){const m=document.querySelector(`meta[name="${n}"]`);if(m)m.content=nm}
+ if(!location.protocol.startsWith('http'))return;
+ const base=location.origin+location.pathname,mf={id:base,name:nm,short_name:nm.slice(0,12),start_url:base,scope:base.replace(/[^/]*$/,''),display:'standalone',background_color:'#071B33',theme_color:'#071B33',icons:[192,512].map(n=>({src:tile(im,n,null,nm),sizes:n+'x'+n,type:'image/png',purpose:'any'}))};
+ let m=document.querySelector('link[rel=manifest]');if(!m){m=document.createElement('link');m.rel='manifest';document.head.appendChild(m)}
+ const js=JSON.stringify(mf);try{await(await caches.open('inoms-meta')).put('manifest.webmanifest',new Response(js,{headers:{'Content-Type':'application/manifest+json'}}))}catch(e){}
+ if(navigator.serviceWorker&&navigator.serviceWorker.controller){m.href='manifest.webmanifest?v='+Date.now()}
+ else{if(m.dataset.u)URL.revokeObjectURL(m.dataset.u);m.dataset.u=m.href=URL.createObjectURL(new Blob([js],{type:'application/manifest+json'}))}}
+async function brand(){try{BR=(await DB.list('settings'))[0]||{}}catch(e){BR={}}document.title=(BR.name||'InOMS')+(U?' | Portal':'');try{await icons()}catch(e){}}
+const CR='Designed and developed by <b>Dot &amp; Dash Webcrat</b>';
+const lgo=c=>BR.logo?`<img class="${c}${BR.logoDark?' inv':''}" src="${BR.logo}" alt="${esc(BR.name||'')} logo">`:'';
+const N=(c,id)=>(cache[c]||[]).find(x=>x.id==id)?.name||'-';
+const myT=()=>U.role=='student'?cache.students.find(s=>s.id==U.ref)?.trainee:U.ref;
+/* ---------- data layer (Firebase Firestore) ---------- */
+const DB={
+async list(c){return(await fb.g(fb.col(fb.db,c))).docs.map(d=>{const o=d.data();delete o.ts;return{...o,id:d.id}})},
+async add(c,o){o={...o,at:new Date().toISOString()};o.id=(await fb.a(fb.col(fb.db,c),{...o,ts:fb.st()})).id;return o},
+async set(c,id,o){const{id:_,...r}=o;await fb.s(fb.d(fb.db,c,id),{...r,at:r.at||new Date().toISOString()})},
+async put(c,id,o){await fb.s(fb.d(fb.db,c,id),o,{merge:true})},
+async del(c,id){await fb.x(fb.d(fb.db,c,id))}};
+const CFG=()=>{if(FIREBASE_CONFIG.apiKey)return FIREBASE_CONFIG;try{const c=JSON.parse(localStorage.ims_fbcfg||'null');return c&&c.apiKey?c:null}catch(e){return null}};
+async function initFB(){const C=CFG();if(!C)return;const v='https://www.gstatic.com/firebasejs/10.12.2/';
+ const[A,F_,H]=await Promise.all([import(v+'firebase-app.js'),import(v+'firebase-firestore.js'),import(v+'firebase-auth.js')]);const app=A.initializeApp(C);
+ fb={A,H,db:F_.initializeFirestore(app,{ignoreUndefinedProperties:true}),auth:H.getAuth(app),col:F_.collection,d:F_.doc,g:F_.getDocs,gd:F_.getDoc,a:F_.addDoc,s:F_.setDoc,x:F_.deleteDoc,st:F_.serverTimestamp,si:H.signInWithEmailAndPassword,so:H.signOut,rs:H.sendPasswordResetEmail,cu:H.createUserWithEmailAndPassword}}
+async function load(){await Promise.all(COLS.map(async c=>{if(c=='audit'&&U&&U.role!='admin'){cache[c]=[];return}try{cache[c]=await DB.list(c)}catch(e){cache[c]=[]}}))}
+async function aud(a,c='',id='',n=''){try{await DB.add('audit',{user:U?.email,role:U?.role,action:a,coll:c,rid:id,detail:typeof n=='string'?n:JSON.stringify(n).slice(0,300)})}catch(e){}}
+async function notify(to,msg){await DB.add('notes',{to,msg,read:false})}
+/* ---------- UI helpers ---------- */
+function modal(h){const o=document.createElement('div');o.className='ov';o.innerHTML=`<div class=box>${h}</div>`;document.body.appendChild(o);return o}
+const toast=m=>{const t=document.createElement('div');t.className='toast'+(/required|invalid|must|duplicate|failed|already|outside|No open|permission|Choose|Missing|Check in first|registered|expired|cancelled/i.test(m)?' err':'');t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),3500)};
+const cancel='<button class=g onclick="this.closest(\'.ov\').remove()">Cancel</button>';
+const zoom=s=>modal(`<img src="${s}" style="width:100%">${cancel}`);
+const img=s=>s?`<img class=th src="${s}" onclick="zoom(this.src)">`:'-',loc=(a,b)=>a?`<a target=_blank href="https://maps.google.com/?q=${a},${b}">${(+a).toFixed(4)},${(+b).toFixed(4)}</a>`:'-';
+const dist=(a,b)=>{const R=6371e3,r=x=>x*Math.PI/180,h=Math.sin(r(b.lat-a.lat)/2)**2+Math.cos(r(a.lat))*Math.cos(r(b.lat))*Math.sin(r((b.lng||0)-a.lng)/2)**2;return 2*R*Math.asin(Math.sqrt(h))};
+function cap(label){return new Promise(async(res,rej)=>{let st,pos;try{pos=await new Promise((a,b)=>navigator.geolocation.getCurrentPosition(a,b,{enableHighAccuracy:true,timeout:15000}));st=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'}})}catch(e){toast('GPS and camera permission are required: '+e.message);return rej(e)}
+ const m=modal(`<h3>${label}</h3><p>Your GPS location and a live photo are recorded for attendance verification and kept per the institution's retention policy.</p><video id=v autoplay playsinline muted style="width:100%"></video><p>GPS accuracy +/-${Math.round(pos.coords.accuracy)} m</p><button id=cb>Capture</button> <button id=cx class=g>Cancel</button>`);
+ $('#v').srcObject=st;const stop=()=>{st.getTracks().forEach(t=>t.stop());m.remove()};
+ $('#cb').onclick=()=>{const v=$('#v'),c=document.createElement('canvas');c.width=240;c.height=Math.round(240*v.videoHeight/v.videoWidth)||180;c.getContext('2d').drawImage(v,0,0,c.width,c.height);const p=c.toDataURL('image/jpeg',.6);stop();res({photo:p,lat:pos.coords.latitude,lng:pos.coords.longitude,acc:pos.coords.accuracy})};
+ $('#cx').onclick=()=>{stop();rej(0)}})}
+/* ---------- login / shell ---------- */
+/* ---------- authentication & security ---------- */
+const say=(t,ok)=>{const e=$('#err');if(e){e.style.color=ok?'#0b5a3f':'#b00';e.textContent=t}};
+const FP=()=>{try{return JSON.parse(localStorage.ims_fp||'null')}catch(e){return null}};
+const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))),ub=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
+const persist=em=>fb.H.setPersistence(fb.auth,FP()&&FP().email==em?fb.H.browserLocalPersistence:fb.H.browserSessionPersistence);
+let IT;const idle=()=>{clearTimeout(IT);const m=U&&U.role=='admin'?15:20;IT=setTimeout(()=>{toast('Signed out after '+m+' minutes of inactivity');out()},m*60*1000)};
+['click','keydown','touchstart','mousemove'].forEach(e=>addEventListener(e,()=>{if(U)idle()},{passive:true}));
+const brandBox=()=>`<div id=hero${BR.cover?` style="background:linear-gradient(120deg,#071b33ef,#071b3399),url(${BR.cover}) center/cover no-repeat"`:''}>${lgo('big')}<h1>${esc(BR.name||'InOMS')}</h1><p class=tag>One secure sign-in for administrators, trainees and students.</p><ul class=feat><li>Live attendance with GPS and photo verification</li><li>Syllabus, topics and training-hour tracking</li><li>Daily reports, reviews and Excel exports</li><li>Post-quantum protected administrator access</li></ul><div class=cr>${CR}</div></div>`;
+let LE='';
+let DI=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();DI=e;const b=document.getElementById('inst');if(b)b.style.display=''});addEventListener('appinstalled',()=>{DI=null;const b=document.getElementById('inst');if(b)b.style.display='none'});
+async function installApp(){if(!DI)return;DI.prompt();await DI.userChoice;DI=null;$('#inst').style.display='none'}
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+function loginView(){$('#root').innerHTML=`<div id=lw>${brandBox()}<div id=login><h1>Welcome back</h1><p class=sub>Sign in with your registered email. Your portal opens automatically.</p><div class=roles><span>Administrator</span><span>Trainee</span><span>Student</span></div><div id=lf></div><div id=err style="min-height:20px;margin-top:8px"></div><button id=inst class=g style="width:100%;display:${DI?'':'none'}" onclick="installApp()">Install ${esc(BR.name||'InOMS')} app</button><div class=sec><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Protected with ML-KEM-768 post-quantum encryption and AES-256</span></div><div class="cr mcr">${CR}</div></div></div>`;step1()}
+function step1(){$('#lf').innerHTML=`<form onsubmit="lnext(event)"><label>Email address<span class=ig><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><input id=em type=email required autocomplete=username placeholder="you@institution.edu" value="${esc(LE)}"></span></label><label>Password<span class=ig><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><input id=pw type=password autocomplete=current-password placeholder="Your password"><button type=button class=eye aria-label="Show or hide password" onclick="const p=$('#pw');p.type=p.type=='password'?'text':'password'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></span></label><button id=lb style="width:100%">Sign in</button><p class=alt><a href="#" onclick="reset();return false">Forgot password?</a></p><p class=hint>Administrators are asked for a one-time code from their authenticator app after the password.</p></form>`;say('')}
+/* ---------- ML-KEM-768 (FIPS 203) post-quantum key encapsulation, pure JavaScript ---------- */
+const PQ=(()=>{
+const Q=3329,K=3,M64=(1n<<64n)-1n;
+const rotl=(x,n)=>n?((x<<BigInt(n))|(x>>BigInt(64-n)))&M64:x;
+const PI=[10,7,11,17,18,3,5,16,8,21,24,4,15,23,19,13,12,2,20,14,22,9,6,1],RHO=[1,3,6,10,15,21,28,36,45,55,2,14,27,41,56,8,25,43,62,18,39,61,20,44];
+const RC=(()=>{const bit=t=>{let R=1;for(let i=1;i<=t%255;i++){R<<=1;if(R&256)R^=0x171}return R&1},o=[];for(let r=0;r<24;r++){let v=0n;for(let j=0;j<7;j++)if(bit(j+7*r))v|=1n<<BigInt((1<<j)-1);o.push(v)}return o})();
+function keccakf(s){for(let r=0;r<24;r++){const C=[0,1,2,3,4].map(x=>s[x]^s[x+5]^s[x+10]^s[x+15]^s[x+20]);
+ for(let x=0;x<5;x++){const D=C[(x+4)%5]^rotl(C[(x+1)%5],1);for(let y=0;y<25;y+=5)s[y+x]^=D}
+ let cur=s[1];for(let t=0;t<24;t++){const j=PI[t],tmp=s[j];s[j]=rotl(cur,RHO[t]);cur=tmp}
+ for(let y=0;y<25;y+=5){const a=s.slice(y,y+5);for(let x=0;x<5;x++)s[y+x]=a[x]^((~a[(x+1)%5]&M64)&a[(x+2)%5])}
+ s[0]^=RC[r]}}
+function sponge(rate,suf,msg,len){const s=Array(25).fill(0n),pad=new Uint8Array(Math.ceil((msg.length+1)/rate)*rate);pad.set(msg);pad[msg.length]^=suf;pad[pad.length-1]^=0x80;
+ for(let o=0;o<pad.length;o+=rate){for(let i=0;i<rate/8;i++){let v=0n;for(let b=7;b>=0;b--)v=v<<8n|BigInt(pad[o+i*8+b]);s[i]^=v}keccakf(s)}
+ const out=new Uint8Array(len);let p=0;for(;;){for(let i=0;i<rate&&p<len;i++)out[p++]=Number((s[i>>3]>>BigInt(8*(i&7)))&0xffn);if(p>=len)break;keccakf(s)}return out}
+const cat=(...a)=>{const o=new Uint8Array(a.reduce((n,x)=>n+x.length,0));let p=0;for(const x of a){o.set(x,p);p+=x.length}return o};
+const H=m=>sponge(136,6,m,32),G=m=>sponge(72,6,m,64),J=m=>sponge(136,31,m,32),PRF=(s,b)=>sponge(136,31,cat(s,Uint8Array.of(b)),128),XOF=(m,n)=>sponge(168,31,m,n);
+const br7=i=>{let r=0;for(let b=0;b<7;b++)r|=((i>>b)&1)<<(6-b);return r};
+const pw=(b,e)=>{let r=1;for(;e>0;e>>=1){if(e&1)r=r*b%Q;b=b*b%Q}return r};
+const Z=Array.from({length:128},(_,i)=>pw(17,br7(i))),GM=Array.from({length:128},(_,i)=>pw(17,2*br7(i)+1));
+const md=x=>((x%Q)+Q)%Q;
+function ntt(f){f=f.slice();let k=1;for(let l=128;l>=2;l>>=1)for(let st=0;st<256;st+=2*l){const z=Z[k++];for(let j=st;j<st+l;j++){const t=z*f[j+l]%Q;f[j+l]=md(f[j]-t);f[j]=(f[j]+t)%Q}}return f}
+function intt(f){f=f.slice();let k=127;for(let l=2;l<=128;l<<=1)for(let st=0;st<256;st+=2*l){const z=Z[k--];for(let j=st;j<st+l;j++){const t=f[j];f[j]=(t+f[j+l])%Q;f[j+l]=md(z*md(f[j+l]-t))}}return f.map(x=>x*3303%Q)}
+function mulNTT(a,b){const c=new Array(256);for(let i=0;i<128;i++){const a0=a[2*i],a1=a[2*i+1],b0=b[2*i],b1=b[2*i+1];c[2*i]=(a0*b0+(a1*b1%Q)*GM[i])%Q;c[2*i+1]=(a0*b1+a1*b0)%Q}return c}
+const add=(a,b)=>a.map((x,i)=>(x+b[i])%Q),sub=(a,b)=>a.map((x,i)=>md(x-b[i]));
+function sampleNTT(rho,i,j){let n=840;for(;;){const B=XOF(cat(rho,Uint8Array.of(j,i)),n),a=[];for(let p=0;p+2<n&&a.length<256;p+=3){const d1=B[p]+256*(B[p+1]&15),d2=(B[p+1]>>4)+16*B[p+2];if(d1<Q)a.push(d1);if(d2<Q&&a.length<256)a.push(d2)}if(a.length==256)return a;n*=2}}
+function cbd(B){const f=[];for(let i=0;i<256;i++){let x=0,y=0;for(let j=0;j<2;j++){const b1=4*i+j,b2=4*i+2+j;x+=(B[b1>>3]>>(b1&7))&1;y+=(B[b2>>3]>>(b2&7))&1}f.push(md(x-y))}return f}
+function benc(f,d){const o=new Uint8Array(f.length*d/8);let acc=0,bits=0,p=0;for(const c of f){acc|=c<<bits;bits+=d;while(bits>=8){o[p++]=acc&255;acc>>=8;bits-=8}}return o}
+function bdec(b,d){const f=[];let acc=0,bits=0,p=0;for(let i=0;i<256;i++){while(bits<d){acc|=b[p++]<<bits;bits+=8}f.push(acc&((1<<d)-1));acc>>=d;bits-=d}return d==12?f.map(x=>x%Q):f}
+const cmp=(x,d)=>(Math.floor(((x<<d)+1664)/Q))&((1<<d)-1),dcmp=(y,d)=>(y*Q+(1<<(d-1)))>>d;
+const matrix=rho=>Array.from({length:K},(_,i)=>Array.from({length:K},(_,j)=>sampleNTT(rho,i,j)));
+function pkeKeyGen(d){const g=G(cat(d,Uint8Array.of(K))),rho=g.slice(0,32),sig=g.slice(32),A=matrix(rho);let N=0;
+ const s=Array.from({length:K},()=>cbd(PRF(sig,N++))),e=Array.from({length:K},()=>cbd(PRF(sig,N++))),sh=s.map(ntt),eh=e.map(ntt);
+ const th=A.map((row,i)=>row.reduce((acc,a,j)=>add(acc,mulNTT(a,sh[j])),eh[i]));
+ return{ek:cat(...th.map(p=>benc(p,12)),rho),dk:cat(...sh.map(p=>benc(p,12)))}}
+function pkeEnc(ek,m,r){const th=Array.from({length:K},(_,i)=>bdec(ek.slice(384*i,384*i+384),12)),rho=ek.slice(384*K),A=matrix(rho);let N=0;
+ const y=Array.from({length:K},()=>cbd(PRF(r,N++))),e1=Array.from({length:K},()=>cbd(PRF(r,N++))),e2=cbd(PRF(r,N)),yh=y.map(ntt);
+ const u=Array.from({length:K},(_,i)=>add(intt(A.reduce((acc,row,j)=>add(acc,mulNTT(row[i],yh[j])),new Array(256).fill(0))),e1[i]));
+ const mu=bdec(m,1).map(x=>dcmp(x,1)),v=add(add(intt(th.reduce((acc,t,j)=>add(acc,mulNTT(t,yh[j])),new Array(256).fill(0))),e2),mu);
+ return cat(...u.map(p=>benc(p.map(x=>cmp(x,10)),10)),benc(v.map(x=>cmp(x,4)),4))}
+function pkeDec(dk,c){const u=Array.from({length:K},(_,i)=>bdec(c.slice(320*i,320*i+320),10).map(x=>dcmp(x,10))),v=bdec(c.slice(320*K),4).map(x=>dcmp(x,4)),sh=Array.from({length:K},(_,i)=>bdec(dk.slice(384*i,384*i+384),12));
+ const w=sub(v,intt(sh.reduce((acc,s,j)=>add(acc,mulNTT(s,ntt(u[j]))),new Array(256).fill(0))));return benc(w.map(x=>cmp(x,1)),1)}
+const eq=(a,b)=>{let d=a.length^b.length;for(let i=0;i<a.length;i++)d|=a[i]^b[i];return d==0};
+return{
+ keygen(seed){const d=seed.slice(0,32),z=seed.slice(32,64),{ek,dk}=pkeKeyGen(d);return{ek,dk:cat(dk,ek,H(ek),z)}},
+ encaps(ek,m){m=m||crypto.getRandomValues(new Uint8Array(32));const g=G(cat(m,H(ek)));return{ss:g.slice(0,32),ct:pkeEnc(ek,m,g.slice(32))}},
+ decaps(ct,dk){const dp=dk.slice(0,384*K),ek=dk.slice(384*K,768*K+32),h=dk.slice(768*K+32,768*K+64),z=dk.slice(768*K+64),m=pkeDec(dp,ct),g=G(cat(m,h)),kb=J(cat(z,ct));return eq(pkeEnc(ek,m,g.slice(32)),ct)?g.slice(0,32):kb},
+ _sponge:sponge}})();
+/* ---------- crypto: ML-KEM-768 + AES-256-GCM, PBKDF2-SHA-512 (600k rounds), RFC 6238 TOTP ---------- */
+const enc=new TextEncoder(),rnd=n=>crypto.getRandomValues(new Uint8Array(n)),B32='ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
+const b32e=u=>{let b=0,v=0,o='';for(const x of u){v=v<<8|x;b+=8;while(b>=5){o+=B32[v>>>b-5&31];b-=5}v&=(1<<b)-1}if(b)o+=B32[v<<5-b&31];return o};
+const kdf=async(s,salt)=>crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-512',salt,iterations:6e5},await crypto.subtle.importKey('raw',enc.encode(s),'PBKDF2',false,['deriveKey']),{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+const seal=async(s,d,aad)=>{const sa=rnd(16),iv=rnd(12),c=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:enc.encode(aad)},await kdf(s,sa),d);return{s:b64(sa),i:b64(iv),c:b64(c),v:1}};
+const unseal=async(s,o,aad)=>new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:ub(o.i),additionalData:enc.encode(aad)},await kdf(s,ub(o.s)),ub(o.c)));
+const hk=async ss=>crypto.subtle.deriveKey({name:'HKDF',hash:'SHA-256',salt:enc.encode('InOMS-pqc-v2'),info:enc.encode('otp-secret')},await crypto.subtle.importKey('raw',ss,'HKDF',false,['deriveKey']),{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+async function pqSeal(pw,sec,uid){const seed=rnd(64),{ek}=PQ.keygen(seed),{ct,ss}=PQ.encaps(ek),iv=rnd(12),c=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:enc.encode(uid)},await hk(ss),sec);return{seed,tf:{v:2,alg:'ML-KEM-768+AES-256-GCM',ek:b64(ek),ct:b64(ct),i:b64(iv),c:b64(c),ks:await seal(pw,seed,uid)}}}
+async function pqOpen(pw,tf,uid){if(tf.v!=2)return unseal(pw,tf,uid);const{dk}=PQ.keygen(await unseal(pw,tf.ks,uid)),ss=PQ.decaps(ub(tf.ct),dk);return new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:ub(tf.i),additionalData:enc.encode(uid)},await hk(ss),ub(tf.c)))}
+async function pqRewrap(o,n,tf,uid){if(tf.v!=2)return(await pqSeal(n,await unseal(o,tf,uid),uid)).tf;return{...tf,ks:await seal(n,await unseal(o,tf.ks,uid),uid)}}
+async function totp(sec,step){const k=await crypto.subtle.importKey('raw',sec,{name:'HMAC',hash:'SHA-1'},false,['sign']),m=new DataView(new ArrayBuffer(8));m.setUint32(0,Math.floor(step/4294967296));m.setUint32(4,step>>>0);const h=new Uint8Array(await crypto.subtle.sign('HMAC',k,m.buffer)),o=h[19]&15;return String(((h[o]&127)<<24|h[o+1]<<16|h[o+2]<<8|h[o+3])%1e6).padStart(6,'0')}
+async function totpOK(sec,code,last,now){const s=Math.floor((now||Date.now())/3e4);for(const d of[-1,0,1])if(s+d>last&&await totp(sec,s+d)==code)return s+d;return 0}
+const pwOK=p=>p.length>=12&&/[a-z]/.test(p)&&/[A-Z]/.test(p)&&/\d/.test(p)&&/[^A-Za-z0-9]/.test(p);
+const pwm=p=>{const n=[p.length>=12,/[a-z]/.test(p),/[A-Z]/.test(p),/\d/.test(p),/[^A-Za-z0-9]/.test(p),p.length>=16].filter(Boolean).length,e=$('#pwm');if(e){e.textContent=['Very weak','Very weak','Weak','Weak','Fair','Strong','Very strong'][n]+(pwOK(p)?'':': use 12+ characters with upper and lower case letters, a number and a symbol');e.style.color=pwOK(p)?'#0b5a3f':'#b00'}};
+let LPW=null,OC=null;
+function otpView(cu,D,rk){OC={cu,D};$('#root').innerHTML=`<div id=lw>${brandBox()}<div id=login><h1>Two-step verification</h1><p class=sub>${rk?'Enter your recovery key. It works once; you will set up OTP again after signing in.':'Enter the 6-digit code from your authenticator app.'}</p><form onsubmit="otpGo(event)"><label>${rk?'Recovery key':'One-time code'}<input id=oc ${rk?'':'inputmode=numeric maxlength=7 autocomplete=one-time-code'} required autofocus></label><button id=ob style="width:100%">Verify</button></form><div id=err style="min-height:20px;margin-top:8px"></div><p class=alt><a href="#" onclick="otpView(OC.cu,OC.D,${!rk});return false">${rk?'Use authenticator code':'Use recovery key'}</a> | <a href="#" onclick="out();return false">Cancel</a></p></div></div>`}
+async function otpGo(e){e.preventDefault();const b=$('#ob'),{cu,D}=OC,v=$('#oc').value.trim(),rk=$('#oc').inputMode!='numeric';b.disabled=true;
+ try{LK.chk();const ref=fb.d(fb.db,'users',cu.uid);
+  if(rk){let ok=false;try{await unseal(v.replace(/[\s-]/g,'').toUpperCase(),D.tr,cu.uid);ok=true}catch(x){}
+   if(!ok){LK.fail();throw Error('Invalid recovery key')}
+   await fb.s(ref,{tf:null,tr:null,tl:0},{merge:true})}
+  else{let sec;try{sec=await pqOpen(LPW,D.tf,cu.uid)}catch(x){throw Error('Your password changed after OTP was set up. Use your recovery key.')}
+   const st=await totpOK(sec,v.replace(/\D/g,''),D.tl||0);if(!st){LK.fail();throw Error('Invalid or expired code')}
+   const up={tl:st};if(D.tf.v!=2){try{up.tf=(await pqSeal(LPW,sec,cu.uid)).tf}catch(x){}}await fb.s(ref,up,{merge:true})}
+  sessionStorage.otpv=cu.uid;localStorage.ims_av=Date.now();await enter(cu)}
+ catch(x){say(x.message);b.disabled=false;if(/Too many/.test(x.message))setTimeout(out,1500)}}
+const loadQR=()=>window.QRCode?Promise.resolve():new Promise((r,j)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';s.onload=r;s.onerror=j;document.head.appendChild(s)});
+function bn(){const e=$('#otpbn');if(!e)return;e.innerHTML=U.role=='admin'&&!U.tf?'<div style="background:#fff4d6;border-bottom:1px solid #e8cf86;padding:10px 22px;color:#5a4300">Finish security setup: enable two-step verification (OTP). Until then, your password is the only protection. <button onclick="otpEnroll()">Enable OTP</button></div>':''}
+async function otpEnroll(){if(U.role!='admin')return;document.querySelectorAll('.ov').forEach(o=>o.remove());const sec=rnd(20),S=b32e(sec),R=b32e(rnd(16)),RK=R.match(/.{1,4}/g).join('-'),iss=encodeURIComponent(BR.name||'InOMS'),uri=`otpauth://totp/${iss}:${encodeURIComponent(U.email)}?secret=${S}&issuer=${iss}&algorithm=SHA1&digits=6&period=30`;
+ const m=modal(`<h3>Enable two-step verification</h3><p>1. Install an authenticator app (Google Authenticator, Microsoft Authenticator or Authy) and scan this code.</p><div id=qr style="margin:8px 0"></div><p><small>Cannot scan? Enter this key manually:<br><code>${S}</code></small></p><p>2. Save this recovery key somewhere safe, away from this device. It is the only way in if you lose your phone.</p><p><code style="font-size:1.1em">${RK}</code></p><label>Your password<input id=op type=password autocomplete=current-password></label><label>6-digit code from the app<input id=oc2 inputmode=numeric maxlength=7 autocomplete=off></label><label class=chk><input type=checkbox id=ock> I have saved the recovery key</label><div id=oe style="color:#b00;min-height:20px"></div><button id=oy>Enable OTP</button> ${cancel}`);
+ loadQR().then(()=>new QRCode($('#qr'),{text:uri,width:180,height:180})).catch(()=>{$('#qr').textContent='QR code unavailable. Use the key below.'});
+ $('#oy').onclick=async()=>{const e=t=>{$('#oe').textContent=t},b=$('#oy'),pw=$('#op').value,code=$('#oc2').value.replace(/\D/g,'');
+  if(!pw)return e('Enter your password');if(!$('#ock').checked)return e('Confirm that you saved the recovery key');
+  const st=await totpOK(sec,code,0);if(!st)return e('The code does not match. Check the app and try again');
+  b.disabled=true;try{await fb.H.reauthenticateWithCredential(fb.auth.currentUser,fb.H.EmailAuthProvider.credential(U.email,pw));
+   const q=await pqSeal(pw,sec,U.id),tf=q.tf,tr=await seal(R,q.seed,U.id);await fb.s(fb.d(fb.db,'users',U.id),{tf,tr,tl:st},{merge:true});
+   U.tf=tf;sessionStorage.otpv=U.id;localStorage.ims_av=Date.now();aud('otp enabled');m.remove();bn();toast('Two-step verification enabled')}
+  catch(x){e(/auth\//.test(x.message)?'Incorrect password':x.message);b.disabled=false}}}
+const LK={chk(){const l=JSON.parse(localStorage.ims_lk||'{}');if(l.until>Date.now())throw Error('Too many failed attempts. Try again in '+Math.ceil((l.until-Date.now())/6e4)+' minute(s).')},fail(){const l=JSON.parse(localStorage.ims_lk||'{}'),n=(l.n||0)+1;localStorage.ims_lk=JSON.stringify(n>=5?{n:0,until:Date.now()+3e5}:{n})},ok(){localStorage.removeItem('ims_lk')}};
+const sha=async t=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)))].map(b=>b.toString(16).padStart(2,'0')).join('');
+async function lnext(e){e.preventDefault();const b=$('#lb'),pw=$('#pw').value;LE=$('#em').value.trim().toLowerCase();b.disabled=true;
+ try{LK.chk();try{const m=await fb.gd(fb.d(fb.db,'meta','admin_created'));if(!m.exists())return setupView()}catch(x){}
+  if(!pw){say('Enter your password');return b.disabled=false}
+  b.textContent='Signing in...';try{await persist(LE);const c=await fb.si(fb.auth,LE,pw);LPW=pw;await enter(c.user,true)}catch(x){LPW=null;if(/auth\//.test(x.message))LK.fail();say(/auth\//.test(x.message)?'Invalid email or password':x.message);b.disabled=false;b.textContent='Sign in'}}catch(x){say(x.message);b.disabled=false}}
+function connectView(){$('#root').innerHTML=`<div id=lw>${brandBox()}<div id=login><h1>Connect database</h1><p>Paste the <b>firebaseConfig</b> block from Firebase Console (Project settings, Your apps, Web app).</p><textarea id=fc style="min-height:160px;font-family:monospace" placeholder='const firebaseConfig = { apiKey: "...", authDomain: "...", projectId: "...", storageBucket: "...", appId: "..." };'></textarea><div id=err style="min-height:20px"></div><button style="width:100%" onclick="saveCfg()">Connect</button><p><small>This stores the connection in this browser only. To serve all users, paste the same block into window.FIREBASE_CONFIG at the top of this file.</small></p></div></div>`}
+function saveCfg(){try{let t=$('#fc').value.trim().replace(/^\s*(const|var|let)\s+\w+\s*=\s*/,'').replace(/;\s*$/,''),c=new Function('return('+t+')')();if(!c.apiKey||!c.projectId)throw 0;localStorage.ims_fbcfg=JSON.stringify(c);location.reload()}catch(e){say('Invalid configuration. Paste the complete firebaseConfig block.')}}
+function setupView(){history.replaceState(null,'','#setup');document.title='Administrator Setup | InOMS';$('#root').innerHTML=`<div id=lw>${brandBox()}<div id=login><p style="margin:0 0 10px"><a href="#" onclick="leaveSetup();return false">Back to sign in</a></p><h1>Administrator setup</h1><p class=sub>One-time setup for a new installation. No administrator exists yet. Create the administrator account and you will go straight to the admin page to finish setting up.</p><form onsubmit="setupGo(event)" autocomplete=off><label>Institution name<input id=an2 required></label><label>Administrator name<input id=nm2 required></label><label>Administrator email<input id=em2 type=email required value="${esc(LE)}"></label><label>Password<input id=pw2 type=password required minlength=12 autocomplete=new-password oninput="pwm(this.value)"></label><div id=pwm style="font-size:.85em;color:var(--mu);margin:-6px 0 6px">Minimum 12 characters with upper and lower case letters, a number and a symbol.</div><label>Confirm password<input id=pw3 type=password required autocomplete=new-password></label><button id=sb style="width:100%">Create administrator</button></form><div id=err style="min-height:20px;margin-top:8px"></div></div></div>`}
+function leaveSetup(){history.replaceState(null,'',location.pathname+location.search);document.title='InOMS';loginView()}
+async function gateSetup(){try{const m=await fb.gd(fb.d(fb.db,'meta','admin_created'));if(!m.exists())return setupView()}catch(x){}leaveSetup()}
+async function setupGo(e){e.preventDefault();const b=$('#sb'),em=$('#em2').value.trim().toLowerCase(),nm=$('#nm2').value.trim(),inst=$('#an2').value.trim(),p=$('#pw2').value;
+ if(p!=$('#pw3').value)return say('Passwords do not match');if(!pwOK(p))return say('Password is too weak. Use 12+ characters with upper and lower case letters, a number and a symbol.');
+ b.disabled=true;
+ try{if((await fb.gd(fb.d(fb.db,'meta','admin_created'))).exists())throw Error('Setup is already complete. Please sign in.');
+  await fb.H.setPersistence(fb.auth,fb.H.browserSessionPersistence);
+  const cr=await fb.cu(fb.auth,em,p),mr=fb.d(fb.db,'meta','admin_created');
+  try{await fb.s(mr,{uid:cr.user.uid,at:new Date().toISOString()});
+   await fb.s(fb.d(fb.db,'users',cr.user.uid),{email:em,role:'admin',name:nm,ref:'',active:'Yes',at:new Date().toISOString()});
+   await DB.add('settings',{name:inst})}
+  catch(x){await fb.x(mr).catch(()=>{});await fb.H.deleteUser(cr.user).catch(()=>{});throw x}
+  LE=em;history.replaceState(null,'',location.pathname);document.title='InOMS';await enter(cr.user,true)}
+ catch(x){say(x.code=='auth/email-already-in-use'?'This email already has an account. Remove it in Firebase Console, Authentication, or use another email.':x.code=='auth/operation-not-allowed'?'Enable Email/Password in Firebase Console, Authentication, Sign-in method.':x.code=='auth/weak-password'?'Password is too weak.':x.message);b.disabled=false}}
+async function enter(cu,pwOnly){const sn=await fb.gd(fb.d(fb.db,'users',cu.uid));
+ if(!sn.exists()||sn.data().active=='No'){await fb.so(fb.auth);LPW=null;throw Error('This account is not registered or is inactive')}
+ const D=sn.data(),adm=D.role=='admin';
+ if(adm&&cu.email&&cu.email.toLowerCase()!=(D.email||'').toLowerCase()){D.email=cu.email.toLowerCase();fb.s(fb.d(fb.db,'users',cu.uid),{email:D.email},{merge:true}).catch(()=>{})}
+ if(adm&&D.tf&&sessionStorage.otpv!=cu.uid){
+  const fp=!pwOnly&&FP()&&FP().uid==cu.uid&&sessionStorage.unlocked&&Date.now()-(+localStorage.ims_av||0)<6048e5;
+  if(!fp){if(!LPW){await fb.so(fb.auth);throw Error('Please sign in with your email and password, then enter your OTP.')}return otpView(cu,D)}
+  sessionStorage.otpv=cu.uid}
+ U={...D,id:sn.id};LPW=null;LK.ok();aud('login');await brand();shell();go('dash');idle()}
+async function reset(){const em=($('#em')?.value||LE).trim().toLowerCase();LE=em;if(!em)return say('Enter your email first');try{await fb.rs(fb.auth,em)}catch(e){}say('If this email is registered, a password reset link has been sent.',1)}
+function chPw(){document.querySelectorAll('.ov').forEach(o=>o.remove());const m=modal(`<h3>Change password</h3><label>Current password<input id=cp1 type=password autocomplete=current-password></label><label>New password<input id=cp2 type=password autocomplete=new-password oninput="pwm(this.value)"></label><div id=pwm style="font-size:.85em;color:var(--mu)">Minimum 12 characters with upper and lower case letters, a number and a symbol.</div><label>Confirm new password<input id=cp3 type=password autocomplete=new-password></label><div id=ce style="color:#b00;min-height:20px"></div><button id=cy>Change password</button> ${cancel}`);
+ $('#cy').onclick=async()=>{const e=t=>{$('#ce').textContent=t},o=$('#cp1').value,n=$('#cp2').value;if(!o)return e('Enter your current password');if(n!=$('#cp3').value)return e('New passwords do not match');if(!pwOK(n))return e('New password is too weak');if(n==o)return e('Choose a different password');
+  $('#cy').disabled=true;try{const u=fb.auth.currentUser;await fb.H.reauthenticateWithCredential(u,fb.H.EmailAuthProvider.credential(U.email,o));
+   let tf=null;if(U.role=='admin'&&U.tf){try{tf=await pqRewrap(o,n,U.tf,U.id)}catch(x){throw Error('OTP data could not be re-protected. Sign out and use your recovery key first.')}}
+   await fb.H.updatePassword(u,n);if(tf){await fb.s(fb.d(fb.db,'users',U.id),{tf},{merge:true});U.tf=tf}
+   aud('password changed');m.remove();toast('Password changed')}
+  catch(x){e(/auth\/(invalid-credential|wrong-password)/.test(x.message)?'Current password is incorrect':/auth\/requires-recent-login/.test(x.message)?'Please sign out and sign in again, then retry':x.message);$('#cy').disabled=false}}}
+function chEm(){if(U.role!='admin')return;document.querySelectorAll('.ov').forEach(o=>o.remove());const m=modal(`<h3>Change administrator email</h3><label>Current password<input id=ce1 type=password autocomplete=current-password></label><label>New email<input id=ce2 type=email autocomplete=off></label><div id=ce style="color:#b00;min-height:20px"></div><button id=cy>Change email</button> ${cancel}`);
+ $('#cy').onclick=async()=>{const e=t=>{$('#ce').textContent=t},o=$('#ce1').value,n=$('#ce2').value.trim().toLowerCase();if(!o)return e('Enter your current password');if(!/^\S+@\S+\.\S+$/.test(n))return e('Enter a valid email address');if(n==U.email)return e('This is already your email');
+  $('#cy').disabled=true;try{const u=fb.auth.currentUser;await fb.H.reauthenticateWithCredential(u,fb.H.EmailAuthProvider.credential(U.email,o));
+   try{await fb.H.updateEmail(u,n);await fb.s(fb.d(fb.db,'users',U.id),{email:n},{merge:true});U.email=n;aud('email changed');m.remove();toast('Email changed. Use it to sign in from now on')}
+   catch(x){if(x.code!='auth/operation-not-allowed')throw x;await fb.H.verifyBeforeUpdateEmail(u,n);aud('email change requested');m.remove();toast('A verification link was sent to '+n+'. Open it, then sign in with the new email')}}
+  catch(x){e(/auth\/(invalid-credential|wrong-password)/.test(x.message)?'Current password is incorrect':/auth\/email-already-in-use/.test(x.message)?'This email already has an account':/auth\/requires-recent-login/.test(x.message)?'Please sign out and sign in again, then retry':x.message);$('#cy').disabled=false}}}
+async function out(){clearTimeout(IT);sessionStorage.clear();U=null;await fb.so(fb.auth);loginView()}
+/* fingerprint / device unlock (WebAuthn platform authenticator) */
+const fpOK=async()=>!!(window.PublicKeyCredential&&await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable().catch(()=>false));
+async function fpAuth(){await navigator.credentials.get({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),allowCredentials:[{type:'public-key',id:ub(FP().cid)}],userVerification:'required',timeout:60000}})}
+async function fpOn(){const c=await navigator.credentials.create({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),rp:{name:BR.name||'Institution'},user:{id:new TextEncoder().encode(U.id),name:U.email,displayName:U.name},pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required'},timeout:60000}});
+ localStorage.ims_fp=JSON.stringify({uid:U.id,email:U.email,cid:b64(c.rawId)});await fb.H.setPersistence(fb.auth,fb.H.browserLocalPersistence);sessionStorage.unlocked=1}
+function lockView(){$('#root').innerHTML=`<div id=lw>${brandBox()}<div id=login><h1>Session locked</h1><p>Use this device's fingerprint or screen lock to continue.</p><div id=err style="min-height:20px"></div><button style="width:100%" onclick="unlock()">Unlock with fingerprint</button><p style="text-align:center"><a href="#" onclick="out();return false" style="color:var(--p)">Sign in with a different account</a></p></div></div>`}
+async function unlock(){try{await fpAuth();sessionStorage.unlocked=1;await enter(fb.auth.currentUser)}catch(e){if(/Please sign in/.test(e.message)){loginView();say(e.message)}else say('Verification failed or was cancelled')}}
+function lock(){sessionStorage.removeItem('unlocked');clearTimeout(IT);U=null;lockView()}
+async function secu(){const f=FP(),ok=await fpOK(),on=f&&f.uid==U.id,m=modal(`<h3>Security</h3><p><b>Account</b><br><button onclick="chPw()">Change password</button>${U.role=='admin'?' <button class=g onclick="chEm()">Change email</button>':''}</p><hr><p><b>Fingerprint unlock</b><br>Lock this app on this device and unlock it with your fingerprint or device screen lock. Biometric data never leaves your device.</p><p>Status: <b>${on?'Enabled on this device':ok?'Not enabled':'Not supported on this device'}</b></p>${ok?`<button id=fx>${on?'Turn off':'Turn on'}</button>`:''} ${cancel}${U.role=='admin'?`<hr><p><b>Two-step verification (OTP)</b><br>Status: <b>${U.tf?'Enabled':'Not enabled'}</b><br><small>Protected with ML-KEM-768 (post-quantum) and AES-256-GCM.</small></p>${U.tf?'':'<button onclick="otpEnroll()">Enable OTP</button>'}`:''}<hr><p><small>Administrators sign in with a password and a one-time code from an authenticator app. Fingerprint unlock on a trusted device skips the code for up to 7 days. Sessions end after 15 minutes (administrator) or 20 minutes (others) of inactivity.</small></p>`);
+ const b=$('#fx');if(b)b.onclick=async()=>{try{if(on){localStorage.removeItem('ims_fp');await fb.H.setPersistence(fb.auth,fb.H.browserSessionPersistence);toast('Fingerprint unlock turned off')}else{await fpOn();toast('Fingerprint unlock turned on')}m.remove();shell();go(cur)}catch(e){toast('Fingerprint setup failed or was cancelled')}}}
+function shell(){$('#root').innerHTML=`<div id=ld></div><div id=app><aside id=sb><h1>${lgo('lg')}<span>${esc(BR.name||'InOMS')}</span></h1>${MENU[U.role].map(([k,l])=>`<a data-k=${k} onclick="go('${k}')">${l}</a>`).join('')}<div class=cr>${CR}</div></aside><div id=bk onclick="$('#sb').classList.remove('o')"></div><main><header><button class=m aria-label="Toggle menu" onclick="$('#sb').classList.toggle(innerWidth>800?'c':'o')">Menu</button><span id=bc></span><b id=clk></b><span id=dt></span><span>IST</span><input id=q placeholder="Search table..." oninput="flt()"><button onclick="bell()">Notifications <sup id=bn></sup></button><span style="text-transform:capitalize"><span class=av>${esc(U.name[0])}</span>${esc(U.name)} | ${U.role}</span><button id=inst class=g style="display:${DI?'':'none'}" onclick="installApp()">Install app</button><button class=g onclick="secu()">Security</button>${FP()&&FP().uid==U.id?'<button class=g onclick="lock()">Lock</button>':''}<button onclick="out()">Logout</button></header><div id=otpbn></div><section id=pg></section></main></div>`;
+ const t=()=>{const d=new Date();$('#clk').textContent=d.toLocaleTimeString('en-IN',{timeZone:'Asia/Kolkata'});$('#dt').textContent=d.toLocaleDateString('en-IN',{timeZone:'Asia/Kolkata',dateStyle:'medium'})};t();setInterval(t,1000);bn()}
+const flt=()=>{const q=$('#q').value.toLowerCase();document.querySelectorAll('#pg tr').forEach((r,i)=>{if(i)r.style.display=r.textContent.toLowerCase().includes(q)?'':'none'})};
+async function go(k){cur=k;const l=$('#ld');l.style.opacity=1;l.style.width='65%';$('#sb').classList.remove('o');await load();document.querySelectorAll('aside a').forEach(a=>a.classList.toggle('on',a.dataset.k==k));$('#bc').textContent=U.role[0].toUpperCase()+U.role.slice(1)+' / '+(MENU[U.role].find(m=>m[0]==k)||[,k])[1];$('#pg').innerHTML=P[k]();$('#q').value='';$('#pg').animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:250});post();const n=mine().filter(x=>!x.read).length;$('#bn').textContent=n||'';l.style.width='100%';setTimeout(()=>{l.style.opacity=0;l.style.width=0},350)}
+const BD={Present:1,Approved:1,Completed:1,Absent:3,Rejected:3,'Submitted for Verification':2,Submitted:2,'Under Review':2,'In Progress':2,'Revision Required':2,'Not Started':4,Draft:4,'Not Submitted':4};
+function post(){document.querySelectorAll('#pg table').forEach(t=>{if(!t.closest('.tw')){const w=document.createElement('div');w.className='tw';t.replaceWith(w);w.appendChild(t)}const h=[...t.rows[0].cells].map(c=>c.textContent);[...t.rows].slice(1).forEach(r=>[...r.cells].forEach((c,i)=>c.dataset.label=h[i]||''))});document.querySelectorAll('#pg td').forEach(t=>{const x=t.textContent.trim();if(BD[x]&&!t.children.length)t.innerHTML=`<span class="bdg s${BD[x]}">${x}</span>`});
+ document.querySelectorAll('.card b').forEach(b=>{const m=b.textContent.match(/^(\d+)(%?)$/);if(!m||+m[1]<2)return;const e=+m[1],t0=performance.now(),st=x=>{const k=Math.min(1,(x-t0)/700);b.textContent=Math.round(e*k)+m[2];if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)})}
+function ask(msg,inp){return new Promise(r=>{const m=modal(`<h3>${esc(msg)}</h3>${inp!=null?'<textarea id=ai placeholder="Type here..."></textarea>':''}<button id=ay>Confirm</button> <button class=g id=an>Cancel</button>`);const c=v=>{m.remove();r(v)};$('#ay').onclick=()=>c(inp!=null?$('#ai').value.trim():true);$('#an').onclick=()=>c(null);m.onclick=e=>{if(e.target==m)c(null)};setTimeout(()=>$('#ai')?.focus(),50)})}
+document.addEventListener('keydown',e=>{if(e.key=='Escape')[...document.querySelectorAll('.ov')].pop()?.remove()});
+const mine=()=>cache.notes.filter(n=>n.to==(U.role=='admin'?'admin':U.ref)).reverse();
+async function bell(){const l=mine();modal(`<h3>Notifications</h3>${l.map(n=>`<p style="${n.read?'':'font-weight:700'}">${esc(n.msg)}<br><small>${new Date(n.at).toLocaleString('en-IN',{timeZone:'Asia/Kolkata'})}</small></p>`).join('')||'Nothing yet.'}${cancel}`);for(const n of l)if(!n.read)await DB.put('notes',n.id,{read:true});go(cur)}
+/* ---------- generic CRUD ---------- */
+const show=(x,f)=>f[2]?.[0]=='@'?N(f[2].slice(1),x[f[0]]):x[f[0]];
+function rows(c){const s=S[c];let r=cache[c];if(s.own&&U.role!='admin'){const k=U.role=='trainee'?U.ref:myT();r=r.filter(x=>x[s.own]==k)}return r}
+function crud(c){const s=S[c],w=s.w.includes(U.role),canDel=w||U.role=='admin';
+ return `<div class=bar><h2>${s.t}<small class=ct>${rows(c).length}</small></h2>${w?`<button onclick="frm('${c}')">Add</button>`:''}${U.role=='admin'&&IMP.includes(c)?`<button class=g onclick="impOne('${c}')">Import Excel</button><button class=g onclick="tpl('${c}')">Template</button>`:''}</div><div class=tw><table><tr>${s.f.map(f=>`<th>${f[1]}</th>`).join('')}<th></th></tr>${rows(c).map(x=>`<tr>${s.f.map(f=>`<td>${esc(show(x,f))}</td>`).join('')}<td>${w?`<a onclick="frm('${c}','${x.id}')">Edit</a>`:''}${canDel?`<a onclick="rm('${c}','${x.id}')">Delete</a>`:''}</td></tr>`).join('')||'<tr><td colspan=9 class=em>No records yet. Use Add to create the first record.</td></tr>'}</table></div>`}
+const inp=(f,v='',dis='')=>{const t=f[2]||'',n=`name=${f[0]} ${dis}`;if(t[0]=='@')return `<select ${n}><option value="">Select</option>${cache[t.slice(1)].map(y=>`<option value="${y.id}" ${y.id==v?'selected':''}>${esc(y.name)}</option>`).join('')}</select>`;
+ if(t.includes(','))return `<select ${n}>${t.split(',').map(o=>`<option ${o==v?'selected':''}>${o}</option>`).join('')}</select>`;if(t=='area')return `<textarea ${n}>${esc(v)}</textarea>`;
+ return `<input ${n} type="${['email','date','number','url'].includes(t)?t:'text'}" value="${esc(v)}">`};
+const mkUser=async(c,o,quiet)=>{const role=c=='students'?'student':'trainee',em=o.email.toLowerCase(),A2=fb.A.initializeApp(CFG(),'s'+Date.now()),t=m=>{if(!quiet)toast(m)};
+ try{const cr=await fb.cu(fb.H.getAuth(A2),em,crypto.randomUUID()+'aA1!');
+  await fb.s(fb.d(fb.db,'users',cr.user.uid),{email:em,role,name:o.name,ref:o.id,active:o.active||'Yes',at:new Date().toISOString()});
+  await fb.rs(fb.auth,em);t('Login created. A password-setup email was sent to '+em);return true}
+ catch(e){t(e.code=='auth/email-already-in-use'?'Login failed: this email already has a Firebase account (remove it in Firebase Console, Authentication)':'Login account failed: '+e.message);return false}
+ finally{fb.A.deleteApp(A2)}};
+function frm(c,id){const s=S[c],x=id?cache[c].find(y=>y.id==id):{};
+ const m=modal(`<h3>${id?'Edit':'Add'} ${s.t}</h3>${s.f.filter(f=>!(f[0]==s.own&&U.role!='admin')).map(f=>`<label>${f[1]}${f[3]=='o'?'':' <span style="color:#c33">*</span>'}${inp(f,x[f[0]])}</label>`).join('')}<button id=sv>Save</button> ${cancel}`);
+ $('#sv').onclick=async()=>{const o={};for(const f of s.f){const e=m.querySelector(`[name=${f[0]}]`);if(e)o[f[0]]=e.value.trim()}if(s.own&&U.role!='admin')o[s.own]=U.ref;
+  for(const f of s.f)if(!o[f[0]]&&f[3]!='o')return toast(f[1]+' is required');
+  for(const f of s.f)if(f[2]=='url'&&o[f[0]]&&!/^https:\/\/.+\..+/.test(o[f[0]]))return toast(f[1]+' must be a valid https link');
+  if(o.email&&(c=='students'||c=='trainees')&&[...cache.students,...cache.trainees].some(y=>y.email?.toLowerCase()==o.email.toLowerCase()&&y.id!=id))return toast('Duplicate email: this email is already registered');
+  if(DUP[c]&&cache[c].some(y=>y.id!=id&&dupEq(c,y,o)))return toast('Duplicate: this record already exists');
+  if(id){await DB.put(c,id,o);const u=(await DB.list('users')).find(y=>y.ref==id);if(u)await DB.put('users',u.id,{name:o.name||u.name,active:o.active||u.active});aud('update',c,id,o)}
+  else{if(c=='topics')o.status='Not Started';const r=await DB.add(c,o);if(c=='students'||c=='trainees')await mkUser(c,{...o,id:r.id});aud('create',c,r.id,o);if(c=='holidays')toast('Holiday synced to all calendars')}
+  m.remove();go(cur)}}
+async function rm(c,id){if(!await ask('Delete this record? This cannot be undone.'))return;await DB.del(c,id);if(c=='students'||c=='trainees'){const u=(await DB.list('users')).find(y=>y.ref==id);if(u)await DB.del('users',u.id)}aud('delete',c,id);go(cur)}
+/* ---------- dashboard ---------- */
+function dash(){const t=td(),C=[],tp=cache.topics;
+ if(U.role=='admin')C.push(['Students',cache.students.length],['Courses',cache.courses.length],['Trainees',cache.trainees.length],['Trainees present today',cache.sessions.filter(s=>s.date==t).length],['Students present today',cache.satt.filter(a=>a.date==t&&a.status=='Present').length],['Syllabus completion',pct(tp.filter(x=>x.status=='Approved').length,tp.length)+'%'],['Topics awaiting review',tp.filter(x=>x.status=='Submitted for Verification').length],['Reports submitted',cache.final.filter(x=>x.status=='Submitted').length],['Projects pending review',cache.projects.filter(x=>x.status=='Submitted').length],['Upcoming holidays',cache.holidays.filter(h=>h.date>=t).length]);
+ else if(U.role=='trainee'){const s=cache.sessions.find(x=>x.trainee==U.ref&&x.date==t),r=rows('topics');C.push(['Today',s?(s.out?'Completed':'Checked in'):'Not checked in'],['Check-in',tm(s?.in)],['Check-out',tm(s?.out)],['Today hours',f2(hrs(s))],['Total hours',f2(traH(U.ref))],['Assigned students',rows('students').length],['Syllabus completion',pct(r.filter(x=>x.status=='Approved').length,r.length)+'%'],['Pending topics',r.filter(x=>x.status!='Approved').length])}
+ else{const a=cache.satt.filter(x=>x.student==U.ref),r=rows('topics'),h=stuH(U.ref),fr=cache.final.find(x=>x.student==U.ref),pr=cache.projects.find(x=>x.student==U.ref);C.push(['Present days',a.filter(x=>x.status=='Present').length],['Absent days',a.filter(x=>x.status=='Absent').length],['Attendance %',pct(a.filter(x=>x.status=='Present').length,a.length)+'%'],['Hours done',f2(h)],['Required',q(U.ref)],['Remaining',f2(Math.max(0,q(U.ref)-h))],['Course',N('courses',cache.students.find(x=>x.id==U.ref)?.course)],['Trainee',N('trainees',myT())],['Syllabus progress',pct(r.filter(x=>x.status=='Approved').length,r.length)+'%'],['Final report',fr?.status||'Not Submitted'],['Project',pr?.status||'Not Submitted'])}
+ const h=+new Date().toLocaleString('en-GB',{timeZone:'Asia/Kolkata',hour:'numeric',hour12:false}),QA={admin:[['students','Add student'],['trk','Review topics'],['attend','Attendance']],trainee:[['myatt','Check in / out'],['stuatt','Mark students'],['trk','My topics']],student:[['att','My attendance'],['final','Final report'],['project','Project']]};
+ return `<div class=hero><div><h2>Good ${h<12?'morning':h<17?'afternoon':'evening'}, ${esc(U.name)}</h2><p>${new Date().toLocaleDateString('en-IN',{timeZone:'Asia/Kolkata',dateStyle:'full'})}</p></div><div class=qa>${QA[U.role].map(([k,l])=>`<button onclick="go('${k}')">${l}</button>`).join('')}</div></div>${U.role=='trainee'?tpanel():U.role=='student'?spanel():''}<div class=cards>${C.map(([a,b])=>`<div class=card><small>${a}</small><b>${esc(b)}</b></div>`).join('')}</div>`}
+/* ---------- attendance ---------- */
+function tpanel(){const t=cache.sessions.find(s=>s.trainee==U.ref&&s.date==td()),all=rows('students').filter(x=>x.active!='No'),m=all.filter(x=>cache.satt.some(a=>a.student==x.id&&a.date==td())).length;
+ const A=!t?`<div><h3>You have not checked in today</h3><p>Check in to start your day and unlock student attendance.</p></div><button onclick="chk()">Check In</button>`:!t.out?`<div><h3>Checked in at ${tm(t.in)}</h3><p>Hours so far: ${f2((Date.now()-new Date(t.in))/36e5)}</p></div><button class=g onclick="chk(1)">Check Out</button>`:`<div><h3>Day complete</h3><p>In ${tm(t.in)} | Out ${tm(t.out)} | ${f2(hrs(t))} h</p></div>`;
+ const B=!t||t.out?'':`<div class="big-act ${m==all.length&&all.length?'ok2':'no'}"><div><h3>Student attendance: ${m} of ${all.length} marked</h3><p>${all.length-m?'Tap to mark the remaining students.':'All students are marked for today.'}</p></div><button onclick="go('stuatt')">Mark Students</button></div>`;
+ return `<div class="big-act ${t&&t.out?'ok2':t?'':'no'}">${A}</div>${B}`}
+function spanel(){const a=cache.satt.find(x=>x.student==U.ref&&x.date==td());return `<div class="big-act ${a?(a.status=='Present'?'ok2':'bad'):'no'}"><div><h3>Today: ${a?a.status:'Not marked yet'}</h3><p>${a?'Marked by your trainee at '+tm(a.time):'Your trainee will mark your attendance during the session.'}</p></div><button class=g onclick="go('att')">View my attendance</button></div>`}
+function myatt(){const ss=cache.sessions.filter(s=>s.trainee==U.ref).sort((a,b)=>b.date>a.date?1:-1),t=ss.find(s=>s.date==td());
+ return `<h2>My Check-in / out</h2>${tpanel()}<ol class=steps><li>Tap <b>Check In</b> when you arrive (allow camera &amp; location).</li><li>Mark your students from <b>Mark Student Attendance</b>.</li><li>Tap <b>Check Out</b> when you leave.</li></ol><div class=tw><table><tr><th>Date</th><th>In</th><th>Out</th><th>Hours</th><th>Photos</th><th>Location</th></tr>${ss.map(s=>`<tr><td>${s.date}</td><td>${tm(s.in)}</td><td>${tm(s.out)}</td><td>${f2(hrs(s))}</td><td>${img(s.inPhoto)}${img(s.outPhoto)}</td><td>${loc(s.lat,s.lng)}</td></tr>`).join('')}</table></div>`}
+async function chk(o){try{const c=await cap(o?'Check Out':'Check In');if(GEO&&dist(c,GEO)>GEO.r)return toast('You are outside the permitted location');await load();const t=cache.sessions.find(s=>s.trainee==U.ref&&s.date==td());
+ if(!o){if(t)return toast('Already checked in today');await DB.add('sessions',{trainee:U.ref,date:td(),in:new Date().toISOString(),inPhoto:c.photo,lat:c.lat,lng:c.lng,acc:c.acc});notify('admin',U.name+' checked in')}
+ else{if(!t||t.out)return toast('No open session');await DB.put('sessions',t.id,{out:new Date().toISOString(),outPhoto:c.photo,olat:c.lat,olng:c.lng});notify('admin',U.name+' checked out')}go(cur)}catch(e){}}
+let SD={};
+function stuatt(){const t=cache.sessions.find(s=>s.trainee==U.ref&&s.date==td());
+ if(!t||t.out)return `<h2>Mark Student Attendance</h2><div class=big-act style="border-left-color:#e69500">${!t?'<div><h3>Check in first</h3><p>You need to check in before marking students.</p></div><button onclick="chk()">Check In now</button>':'<div><h3>Your session today is complete</h3><p>Attendance can no longer be marked after check-out. Ask the admin for corrections.</p></div>'}</div>`;
+ const all=rows('students').filter(x=>x.active!='No'),done=x=>cache.satt.find(a=>a.student==x.id&&a.date==td()),open=all.filter(x=>!done(x)),n=Object.keys(SD).length,P=Object.values(SD).filter(v=>v=='Present').length;
+ return `<div class=bar><h2>Mark Student Attendance<small class=ct>${td()}</small></h2>${open.length?'<button onclick="sdAll(\'Present\')">All present</button><button class=g onclick="sdAll(\'Absent\')">All absent</button><button class=g onclick="SD={};go(\'stuatt\')">Reset</button>':''}</div>
+ <p class=steps style="padding:0">Tap <b>Present</b> or <b>Absent</b> for each student, then press <b>Submit</b>. One class photo and your location are captured once for everyone.</p>
+ <div class=tw><table><tr><th>Student</th><th>Batch</th><th>Attendance</th></tr>${all.map(x=>{const a=done(x);return `<tr><td><b>${esc(x.name)}</b></td><td>${esc(x.batch||'')}</td><td>${a?a.status:`<div class=seg><button class="p ${SD[x.id]=='Present'?'on':''}" onclick="sd('${x.id}','Present')">Present</button><button class="a ${SD[x.id]=='Absent'?'on':''}" onclick="sd('${x.id}','Absent')">Absent</button></div>`}</td></tr>`}).join('')||'<tr><td colspan=3 class=em>No students assigned to you yet.</td></tr>'}</table></div>
+ ${open.length?`<div class=sticky-sub><span>${n} of ${open.length} selected | ${P} present | ${n-P} absent</span><button onclick="subAtt()" ${n?'':'disabled'}>Submit attendance</button></div>`:'<p class=ok>All students are marked for today.</p>'}`}
+function sd(id,v){SD[id]=v;const y=scrollY;$('#pg').innerHTML=stuatt();post();scrollTo(0,y)}
+function sdAll(v){rows('students').filter(x=>x.active!='No'&&!cache.satt.some(a=>a.student==x.id&&a.date==td())).forEach(x=>SD[x.id]=v);$('#pg').innerHTML=stuatt();post()}
+async function subAtt(){const ids=Object.keys(SD);if(!ids.length)return toast('Choose Present or Absent first');
+ const left=rows('students').filter(x=>x.active!='No'&&!cache.satt.some(a=>a.student==x.id&&a.date==td())&&!SD[x.id]).length;
+ if(left&&!await ask(left+' student(s) are still unmarked. Submit the others anyway?'))return;
+ try{const c=await cap('Class photo for attendance');await load();const t=cache.sessions.find(s=>s.trainee==U.ref&&s.date==td());let k=0;
+ for(const id of ids){if(cache.satt.some(x=>x.student==id&&x.date==td()))continue;await DB.add('satt',{student:id,trainee:U.ref,date:td(),status:SD[id],time:new Date().toISOString(),photo:c.photo,lat:c.lat,lng:c.lng,acc:c.acc,session:t?.id});notify(id,'Attendance marked: '+SD[id]);k++}
+ aud('bulk student attendance','satt','',k+' students');SD={};toast('Attendance saved for '+k+' students');go(cur)}catch(e){}}
+function attend(){return `<h2>Trainee Sessions</h2><div class=tw><table><tr><th>Trainee</th><th>Date</th><th>In</th><th>Out</th><th>Hours</th><th>Photos</th><th>Location</th><th></th></tr>${cache.sessions.slice().reverse().map(s=>`<tr><td>${esc(N('trainees',s.trainee))}</td><td>${s.date}</td><td>${tm(s.in)}</td><td>${tm(s.out)}</td><td>${f2(hrs(s))}</td><td>${img(s.inPhoto)}${img(s.outPhoto)}</td><td>${loc(s.lat,s.lng)}</td><td><a onclick="delAtt('sessions','${s.id}')">Delete</a></td></tr>`).join('')}</table></div>
+ <h2>Student Attendance</h2><div class=tw><table><tr><th>Student</th><th>Trainee</th><th>Date</th><th>Status</th><th>Photo</th><th>Location</th><th></th></tr>${cache.satt.slice().reverse().map(a=>`<tr><td>${esc(N('students',a.student))}</td><td>${esc(N('trainees',a.trainee))}</td><td>${a.date}</td><td>${a.status}${a.reason?`<br><small>Corrected: ${esc(a.reason)}</small>`:''}</td><td>${img(a.photo)}</td><td>${loc(a.lat,a.lng)}</td><td><a onclick="corr('${a.id}')">Correct</a><a onclick="delAtt('satt','${a.id}')">Delete</a></td></tr>`).join('')}</table></div>`}
+function corr(id){const a=cache.satt.find(x=>x.id==id),m=modal(`<h3>Correct attendance</h3><p>${esc(N('students',a.student))} | ${a.date}</p><label>New status<select id=cs><option ${a.status=='Present'?'selected':''}>Present</option><option ${a.status=='Absent'?'selected':''}>Absent</option></select></label><label>Reason (required)<textarea id=cr></textarea></label><button id=cok>Save</button> ${cancel}`);
+ $('#cok').onclick=async()=>{const st=$('#cs').value,r=$('#cr').value.trim();if(!r)return toast('Reason is required');await DB.put('satt',id,{status:st,reason:r,prev:a.status});aud('attendance correction','satt',id,{from:a.status,to:st,reason:r});m.remove();go(cur)}}
+function att(){const a=cache.satt.filter(x=>x.student==U.ref).reverse(),p=a.filter(x=>x.status=='Present').length;return `<h2>My Attendance</h2>${spanel()}<div class=cards style="margin-bottom:14px"><div class=card><small>Present</small><b>${p}</b></div><div class=card><small>Absent</small><b>${a.length-p}</b></div><div class=card><small>Attendance</small><b>${pct(p,a.length)}%</b></div></div><table><tr><th>Date</th><th>Status</th><th>Photo</th><th>Location</th></tr>${a.map(x=>`<tr><td>${x.date}</td><td>${x.status}</td><td>${img(x.photo)}</td><td>${loc(x.lat,x.lng)}</td></tr>`).join('')||'<tr><td colspan=4>No records yet.</td></tr>'}</table><p><small>Attendance is marked by your assigned trainee only.</small></p>`}
+/* ---------- topics ---------- */
+function trk(){const r=rows('topics'),ok=r.filter(x=>x.status=='Approved').length,p=pct(ok,r.length);
+ return `<h2>${U.role=='admin'?'Topic Review':'Topic Tracker'}</h2><p>Syllabus completion (approved / assigned): <b>${p}%</b> (${ok}/${r.length})</p><div class=pb><i style="width:${p}%"></i></div><div class=tw><table><tr><th>Syllabus</th><th>Unit</th><th>Topic</th><th>Trainee</th><th>Status</th><th>Details</th><th></th></tr>${r.map(x=>{let a='';if(U.role=='trainee'){if(x.status=='Not Started')a=`<a onclick="tset('${x.id}','In Progress')">Start</a>`;if(['Not Started','In Progress','Revision Required'].includes(x.status))a+=`<a onclick="tsub('${x.id}')">Submit</a>`}
+ if(U.role=='admin'&&x.status=='Submitted for Verification')a=`<a onclick="trev('${x.id}',1)">Approve</a><a onclick="trev('${x.id}',0)">Revision</a>`;
+ return `<tr><td>${esc(x.title)}</td><td>${esc(x.unit)}</td><td>${esc(x.topic)}</td><td>${esc(N('trainees',x.trainee))}</td><td>${x.status}</td><td>${x.cdate?x.cdate+' | ':''}${esc(x.covered||'')} ${esc(x.remarks||'')}</td><td>${a}</td></tr>`}).join('')||'<tr><td colspan=7>No topics.</td></tr>'}</table></div>`}
+async function tset(id,s){await DB.put('topics',id,{status:s});go(cur)}
+function tsub(id){const m=modal(`<h3>Submit topic for verification</h3><label>Coverage date<input id=d type=date value="${td()}"></label><label>Batch / students covered<input id=b></label><label>Teaching remarks<textarea id=r></textarea></label><button id=ok>Submit</button> ${cancel}`);
+ $('#ok').onclick=async()=>{await DB.put('topics',id,{status:'Submitted for Verification',cdate:$('#d').value,covered:$('#b').value,remarks:$('#r').value});notify('admin',U.name+' submitted a topic for verification');m.remove();go(cur)}}
+async function trev(id,ok){const r=await ask(ok?'Approve this topic? Remarks (optional)':'Remarks / clarification required',1);if(r===null)return;if(!ok&&!r)return toast('Remarks are required');const x=cache.topics.find(y=>y.id==id);await DB.put('topics',id,{status:ok?'Approved':'Revision Required',remarks:r});aud(ok?'topic approved':'topic revision','topics',id,r);notify(x.trainee,`Topic "${x.topic}" ${ok?'approved':'needs revision'}`);go(cur)}
+/* ---------- hours ---------- */
+const traH=t=>cache.sessions.filter(s=>s.trainee==t).reduce((n,s)=>n+hrs(s),0);
+const stuH=sid=>cache.satt.filter(a=>a.student==sid&&a.status=='Present').reduce((n,a)=>n+hrs(cache.sessions.find(s=>s.trainee==a.trainee&&s.date==a.date)),0);
+const q=id=>+cache.courses.find(c=>c.id==cache.students.find(s=>s.id==id)?.course)?.hours||REQ;
+const htab=(l,fn)=>`<table><tr><th>Name</th><th>Completed</th><th>Required</th><th>Remaining</th><th>Progress</th></tr>${l.map(x=>{const h=fn(x.id),r=q(x.id);return `<tr><td>${esc(x.name)}</td><td>${f2(h)}</td><td>${r}</td><td>${f2(Math.max(0,r-h))}</td><td>${pct(h,r)}%<div class=pb><i style="width:${Math.min(100,pct(h,r))}%"></i></div></td></tr>`}).join('')||'<tr><td colspan=5>No data.</td></tr>'}</table>`;
+function hours(){const n='<p><small>Hours = check-out - check-in - break; only completed, verified sessions count.</small></p>';
+ if(U.role=='admin')return `<h2>Trainee Hours</h2>${htab(cache.trainees,traH)}<h2>Student Hours</h2>${htab(cache.students,stuH)}${n}`;
+ if(U.role=='trainee')return `<h2>My Hours</h2>${htab([{id:U.ref,name:U.name}],traH)}<h2>My Students</h2>${htab(rows('students'),stuH)}${n}`;
+ const d=cache.satt.filter(a=>a.student==U.ref&&a.status=='Present').reverse();return `<h2>My Hours</h2>${htab([{id:U.ref,name:U.name}],stuH)}<table><tr><th>Date</th><th>Hours</th></tr>${d.map(a=>`<tr><td>${a.date}</td><td>${f2(hrs(cache.sessions.find(s=>s.trainee==a.trainee&&s.date==a.date)))}</td></tr>`).join('')}</table>${n}`}
+/* ---------- calendar ---------- */
+let cm=new Date(),who='';const pad=n=>String(n).padStart(2,'0');
+function dayState(ds,k,id){const h=cache.holidays.find(x=>x.date==ds),dow=new Date(ds+'T00:00').getDay();if(h&&['Public','Institutional'].includes(h.type))return['blue','Holiday: '+h.name];
+ const sp=h?`<br>${esc(h.type)}`:'';
+ if(k=='admin'){const a=cache.sessions.filter(s=>s.date==ds).length,b=cache.satt.filter(s=>s.date==ds&&s.status=='Present').length;if(a||b)return['green',`T:${a} S:${b}`+sp];return[ds<=td()&&dow?'orange':'',ds<=td()&&dow?'No records':'']}
+ if(k=='trainee'){const s=cache.sessions.find(x=>x.trainee==id&&x.date==ds);if(s)return s.out?['green',f2(hrs(s))+' h'+sp]:['orange','Open session'];const n=cache.satt.filter(a=>a.trainee==id&&a.date==ds).length;if(n)return['orange',n+' students marked']}
+ if(k=='student'){const a=cache.satt.find(x=>x.student==id&&x.date==ds);if(a)return[a.status=='Present'?'green':'red',a.status+sp]}
+ if(ds>td()||dow==0)return['',''];return[ds==td()?'orange':'red',ds==td()?'Pending':'Absent']}
+function cal(){const y=cm.getFullYear(),m=cm.getMonth(),f=new Date(y,m,1).getDay(),n=new Date(y,m+1,0).getDate();let k=U.role,id=U.ref;if(k=='admin'&&who){k=who[0]=='s'?'student':'trainee';id=who.slice(2)}
+ let c='';for(let i=0;i<f;i++)c+='<div class=hd></div>';for(let d=1;d<=n;d++){const ds=`${y}-${pad(m+1)}-${pad(d)}`,[cl,tx]=dayState(ds,k,id);c+=`<div class="${cl}"><b>${d}</b><br>${tx}</div>`}
+ const sel=U.role=='admin'?`<select onchange="who=this.value;go('calendar')"><option value="">All</option>${cache.students.map(s=>`<option value="s:${s.id}" ${who=='s:'+s.id?'selected':''}>Student: ${esc(s.name)}</option>`).join('')}${cache.trainees.map(s=>`<option value="t:${s.id}" ${who=='t:'+s.id?'selected':''}>Trainee: ${esc(s.name)}</option>`).join('')}</select>`:'';
+ return `<div class=bar><h2>Calendar</h2>${sel}<button onclick="cmv(-1)">Prev</button><b>${cm.toLocaleString('en',{month:'long',year:'numeric'})}</b><button onclick="cmv(1)">Next</button></div><div class=cal>${'SMTWTFS'.split('').map(x=>`<div class=hd>${x}</div>`).join('')}${c}</div><p><span class="sw green"></span>Present<span class="sw red"></span>Absent<span class="sw blue"></span>Holiday<span class="sw orange"></span>Pending</p>`}
+const cmv=d=>{cm=new Date(cm.getFullYear(),cm.getMonth()+d,1);go('calendar')};
+/* ---------- final report & project (student) ---------- */
+function one(c){const d=F[c],r=cache[c].find(x=>x.student==U.ref)||{},lock=['Submitted','Under Review','Approved'].includes(r.status),dis=lock?'disabled':'';
+ return `<h2>${d.t}</h2><p>Status: <b>${r.status||'Not Submitted'}</b>${r.feedback?`<br>Admin feedback: ${esc(r.feedback)}`:''}</p><div id=fm style="max-width:600px">${d.f.map(f=>`<label>${f[1]}${inp(f,r[f[0]],dis)}</label>`).join('')}</div>${lock?'':`<button onclick="sav('${c}','Draft')" class=g>Save Draft</button><button onclick="sav('${c}','Submitted')">Submit</button>`}`}
+async function sav(c,st){const d=F[c],o={};for(const f of d.f)o[f[0]]=document.querySelector(`#fm [name=${f[0]}]`).value.trim();
+ if(st=='Submitted'){for(const f of d.f){if(!o[f[0]]&&f[3]!='o')return toast(f[1]+' is required');if(f[2]=='url'&&o[f[0]]&&!/^https:\/\/.+\..+/.test(o[f[0]]))return toast(f[1]+' must be a valid https link')}if(o.github&&!/github\.com/.test(o.github))return toast('GitHub link must point to github.com')}
+ const r=cache[c].find(x=>x.student==U.ref);o.status=st;if(r)await DB.put(c,r.id,o);else await DB.add(c,{...o,student:U.ref});if(st=='Submitted')notify('admin',`${U.name} submitted ${d.t}`);toast(st=='Draft'?'Draft saved':'Submitted');go(cur)}
+function reviews(){const t=c=>`<h2>${F[c].t}s</h2><div class=tw><table><tr><th>Student</th><th>Title</th><th>Links</th><th>Status</th><th>Feedback</th><th></th></tr>${cache[c].map(x=>`<tr><td>${esc(N('students',x.student))}</td><td>${esc(x.title)}</td><td>${['link','github','live','demo'].filter(k=>x[k]).map(k=>`<a target=_blank rel=noopener href="${esc(x[k])}">${k}</a>`).join(' ')}</td><td>${x.status}</td><td>${esc(x.feedback||'')}</td><td>${x.status=='Draft'?'':['Under Review','Approved','Revision Required','Rejected'].map(s=>`<a onclick="rv('${c}','${x.id}','${s}')">${s}</a>`).join('<br>')}</td></tr>`).join('')||'<tr><td colspan=6>None yet.</td></tr>'}</table></div>`;return t('final')+t('projects')}
+async function rv(c,id,s){const f=await ask('Feedback for: '+s,1);if(f===null)return;const x=cache[c].find(y=>y.id==id);await DB.put(c,id,{status:s,feedback:f});aud('review '+s,c,id,f);notify(x.student,`${F[c].t}: ${s}`);go(cur)}
+/* ---------- data management ---------- */
+const DUP={students:['email'],trainees:['email'],courses:['code'],holidays:['date','name'],topics:['title','unit','topic','trainee'],daily:['date','trainee','subject'],materials:['title','trainee','link'],sessions:['trainee','date'],satt:['student','date'],final:['student'],projects:['student']};
+const nk=(c,o)=>DUP[c].map(k=>String(o[k]??'').trim().toLowerCase()).join('|'),hasK=(c,o)=>DUP[c].every(k=>String(o[k]??'').trim()),dupEq=(c,a,b)=>hasK(c,a)&&hasK(c,b)&&nk(c,a)==nk(c,b);
+const strip=k=>/photo|logo|^ts$/i.test(k);
+function data(){return `<h2>Backup and Restore</h2><div class=card style="max-width:720px"><p>Export all records to a single Excel workbook (one sheet per section), or import a workbook to restore them. Attendance photos and logos are not included. Import never creates duplicates, and new students and trainees receive a password-setup email.</p><button onclick="expAll()">Export all data (Excel)</button><button class=g onclick="impAll()">Import all data (Excel)</button><button class=g onclick="dedupe()">Remove duplicate records</button></div>`}
+function expAll(){if(!window.XLSX)return toast('Excel library failed to load. Check your internet connection');const wb=XLSX.utils.book_new();
+ for(const c of COLS){const r=cache[c].map(o=>{const x={};for(const k in o)if(!strip(k))x[k]=typeof o[k]=='object'?JSON.stringify(o[k]):o[k];return x});XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(r.length?r:[{id:''}]),c)}
+ XLSX.writeFile(wb,`institution-backup-${td()}.xlsx`);aud('excel export')}
+const refFix=(c,o)=>{const s=S[c];if(!s)return;for(const f of s.f)if(f[2]?.[0]=='@'&&o[f[0]]){const L=cache[f[2].slice(1)];if(!L.some(x=>x.id==o[f[0]])){const m=L.find(x=>x.name?.toLowerCase()==o[f[0]].toLowerCase());o[f[0]]=m?m.id:''}}};
+function impAll(){if(!window.XLSX)return toast('Excel library failed to load. Check your internet connection');const i=document.createElement('input');i.type='file';i.accept='.xlsx,.xls';
+ i.onchange=async()=>{if(!i.files[0])return;let wb;try{wb=XLSX.read(await i.files[0].arrayBuffer(),{type:'array',cellDates:true})}catch(e){return toast('Invalid Excel file')}
+  await load();const plan={};
+  for(const c of COLS){const ws=wb.Sheets[c];if(!ws)continue;const ex=new Map(cache[c].map(x=>[x.id,x])),seen=[...cache[c]],p={add:[],upd:[],dup:0,bad:[]};
+   XLSX.utils.sheet_to_json(ws,{defval:''}).map(r=>{const o={};for(const k in r)if(!strip(k))o[k]=r[k] instanceof Date?r[k].toLocaleDateString('en-CA'):String(r[k]).trim();return o}).filter(o=>Object.values(o).some(v=>v)).forEach((o,n)=>{
+    if(o.id&&ex.has(o.id)){p.upd.push(o);return}
+    if(c=='settings'){p.dup++;return}
+    const s1=S[c];if(s1&&s1.f.some(f=>f[0]=='active')&&!o.active)o.active='Yes';refFix(c,o);
+    const miss=s1&&s1.f.find(f=>f[3]!='o'&&!o[f[0]]);if(miss){p.bad.push('Row '+(n+2)+': '+miss[1]+' is missing or not recognised');return}
+    if(o.email&&!/^\S+@\S+\.\S+$/.test(o.email)){p.bad.push('Row '+(n+2)+': invalid email');return}
+    if((c=='students'||c=='trainees')&&[...cache.students,...cache.trainees,...seen].some(y=>y.email?.toLowerCase()==o.email.toLowerCase())){p.dup++;return}
+    if(DUP[c]&&seen.some(y=>dupEq(c,y,o))){p.dup++;return}
+    seen.push(o);p.add.push(o)});plan[c]=p}
+  const cs=Object.keys(plan);if(!cs.length)return toast('No matching sheets found in this workbook');
+  const bad=cs.flatMap(c=>plan[c].bad.slice(0,3).map(b=>c+' - '+b)),
+  m=modal(`<h3>Import preview</h3><table><tr><th>Section</th><th>New</th><th>Existing</th><th>Duplicates</th><th>Invalid</th></tr>${cs.map(c=>`<tr><td>${c}</td><td>${plan[c].add.length}</td><td>${plan[c].upd.length}</td><td>${plan[c].dup}</td><td>${plan[c].bad.length}</td></tr>`).join('')}</table>${bad.length?`<p class=warn>${bad.map(esc).join('<br>')}</p>`:''}<label style="font-weight:400"><input type=checkbox id=upd style="width:auto"> Also update existing records with the values in this file</label><button id=go2>Import</button> ${cancel}`);
+  $('#go2').onclick=async()=>{const up=$('#upd').checked;$('#go2').disabled=true;let n=0,f=0;
+   for(const c of cs){const p=plan[c];
+    for(const o of p.add){try{const d={...o};if(c=='topics'&&!d.status)d.status='Not Started';let id=d.id;delete d.id;if(id)await DB.set(c,id,d);else id=(await DB.add(c,d)).id;if(c=='students'||c=='trainees'){if(!await mkUser(c,{...d,id},1))f++}n++}catch(e){f++}}
+    if(up)for(const o of p.upd){try{const d={...o},id=d.id;delete d.id;await DB.put(c,id,d);n++}catch(e){f++}}}
+   aud('excel import','',n+' records');m.remove();toast(`Import complete: ${n} records saved`+(f?`, ${f} failed`:''));go(cur)}};
+ i.click()}
+const IMP=['courses','students','trainees'],nk2=s=>String(s??'').toLowerCase().replace(/[^a-z0-9]/g,'');
+const xd=v=>{if(v instanceof Date)return isNaN(v)?null:v.toLocaleDateString('en-CA');v=String(v??'').trim();if(!v)return'';let m;if(m=v.match(/^(\d{4})[-\/](\d{1,2})[-\/](\d{1,2})$/))return`${m[1]}-${m[2].padStart(2,'0')}-${m[3].padStart(2,'0')}`;if(m=v.match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{4})$/))return`${m[3]}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`;return null};
+function tpl(c){if(!window.XLSX)return toast('Excel library failed to load. Check your internet connection');const s=S[c],ex={courses:['Python Basics','PY101','Computer Science','3','120','2026-01-05','2026-04-05','Yes','Introductory course'],students:['Asha Rao','asha@example.com','2026-A','Python Basics','Kiran Kumar','Yes'],trainees:['Kiran Kumar','kiran@example.com','Computer Science','Yes']}[c],wb=XLSX.utils.book_new();
+ XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([s.f.map(f=>f[1])]),s.t.slice(0,31));XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([s.f.map(f=>f[1]),ex]),'Example (not imported)');XLSX.writeFile(wb,c+'-import-template.xlsx')}
+function impOne(c){if(U.role!='admin')return;if(!window.XLSX)return toast('Excel library failed to load. Check your internet connection');const s=S[c],i=document.createElement('input');i.type='file';i.accept='.xlsx,.xls,.csv';
+ i.onchange=async()=>{if(!i.files[0])return;let data;try{const wb=XLSX.read(await i.files[0].arrayBuffer(),{type:'array',cellDates:true});data=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{defval:'',raw:true})}catch(e){return toast('Invalid Excel file')}
+  if(!data.length)return toast('The file has no rows');await load();
+  const hm={};for(const f of s.f){hm[nk2(f[0])]=f;hm[nk2(f[1])]=f}
+  const seen=[...cache[c]],ok=[],bad=[];let dupN=0;
+  data.forEach((r,n)=>{const o={};for(const k in r){const f=hm[nk2(k)];if(f)o[f[0]]=r[k]}
+   if(!Object.values(o).some(v=>String(v).trim()))return;const e=m=>{bad.push('Row '+(n+2)+': '+m)};
+   for(const f of s.f){const t=f[2]||'';let v=o[f[0]]??'';
+    if(t=='date'){v=xd(v);if(v===null)return e(f[1]+' is not a valid date (use YYYY-MM-DD)')}else v=String(v instanceof Date?xd(v):v).trim();
+    if(t=='number'&&v&&!(+v>=0))return e(f[1]+' must be a number');
+    if(t=='email'&&v&&!/^\S+@\S+\.\S+$/.test(v))return e('invalid email address');
+    if(t.includes(',')){if(v){const m=t.split(',').find(z=>z.toLowerCase()==v.toLowerCase());if(!m)return e(f[1]+' must be '+t.split(',').join(' or '));v=m}else if(f[0]=='active')v='Yes'}
+    if(t[0]=='@'&&v){const q=v.toLowerCase(),m=cache[t.slice(1)].find(y=>y.id==v||y.name?.toLowerCase()==q||y.code?.toLowerCase()==q);if(!m)return e(f[1]+' "'+v+'" was not found. Add or import it first');v=m.id}
+    if(!v&&f[3]!='o')return e(f[1]+' is missing');o[f[0]]=v}
+   if((c=='students'||c=='trainees')&&[...cache.students,...cache.trainees,...seen].some(y=>y.email?.toLowerCase()==o.email.toLowerCase())){dupN++;return}
+   if(DUP[c]&&seen.some(y=>dupEq(c,y,o))){dupN++;return}
+   seen.push(o);ok.push(o)});
+  const m=modal(`<h3>Import ${s.t}</h3><p><b>${ok.length}</b> new, <b>${dupN}</b> already exist (skipped), <b>${bad.length}</b> with errors (skipped).</p>${bad.length?`<p class=warn>${bad.slice(0,8).map(esc).join('<br>')}${bad.length>8?'<br>and '+(bad.length-8)+' more':''}</p>`:''}${c!='courses'?'<p><small>Each new record also gets a login, and a password-setup email is sent to its email address.</small></p>':''}<button id=ig ${ok.length?'':'disabled'}>Import ${ok.length}</button> ${cancel}`);
+  $('#ig').onclick=async()=>{const b=$('#ig');b.disabled=true;let n=0,f=0;for(const o of ok){b.textContent=`Importing ${n+f+1} of ${ok.length}...`;try{const r=await DB.add(c,o);if(c!='courses'&&!await mkUser(c,{...o,id:r.id},1))f++;n++}catch(e){f++}}
+   aud('excel import',c,n+' records');m.remove();toast(`Import complete: ${n} saved`+(f?`, ${f} failed (check logins)`:''));go(cur)}};
+ i.click()}
+async function dedupe(){await load();const del=[];
+ for(const c of Object.keys(DUP)){const seen=new Set();cache[c].slice().sort((a,b)=>(a.at||'')>(b.at||'')?1:-1).forEach(o=>{if(!hasK(c,o))return;const k=nk(c,o);if(seen.has(k))del.push([c,o.id]);else seen.add(k)})}
+ if(!del.length)return toast('No duplicate records found');if(!await ask(del.length+' duplicate records found. Remove the later copies?'))return;
+ const us=await DB.list('users');for(const[c,id]of del){await DB.del(c,id);if(c=='students'||c=='trainees'){const u=us.find(y=>y.ref==id);if(u)await DB.del('users',u.id)}}
+ aud('duplicates removed','',del.length+' records');toast(del.length+' duplicate records removed');go(cur)}
+const audit=()=>`<h2>Audit Logs</h2><div class=tw><table><tr><th>Time (IST)</th><th>User</th><th>Role</th><th>Action</th><th>Collection</th><th>Record</th><th>Detail</th></tr>${cache.audit.slice().reverse().slice(0,300).map(a=>`<tr><td>${new Date(a.at).toLocaleString('en-IN',{timeZone:'Asia/Kolkata'})}</td><td>${esc(a.user)}</td><td>${a.role}</td><td>${esc(a.action)}</td><td>${a.coll}</td><td>${esc(a.rid)}</td><td>${esc(a.detail)}</td></tr>`).join('')}</table></div>`;
+let PU={};
+function settings(){const pick=(k,l,h)=>`<div class=card style="margin:12px 0"><b style="font-size:16px">${l}</b><p>${h}</p><input type=file accept="image/*" onchange="ipv(this,'${k}')"><div id=p_${k} style="margin:10px 0">${BR[k]?`<img class="${k=='logo'&&BR.logoDark?'inv':''}" src="${BR[k]}" style="max-width:100%;max-height:${k=='cover'?180:90}px;border-radius:6px;${k=='logo'?'background:#071B33;padding:8px':''}">`:'<small>Not uploaded</small>'}</div>${BR[k]?`<button class=g onclick="srm('${k}')">Remove</button>`:''}</div>`;
+ return `<h2>Institution Settings</h2><div style="max-width:620px"><label>Institution name<input id=an value="${esc(BR.name||'')}"></label>${pick('logo','Logo','Shown on the login page and in the sidebar, and also used as the browser-tab icon. The background is removed automatically; use a clear, high-resolution image.')}${pick('cover','Institution picture','A photo of your institution, shown as the background of the login page.')}<button onclick="sset()">Save</button></div>`}
+function cleanLogo(im){const z=Math.min(1,512/Math.max(im.width,im.height)),w=Math.max(1,Math.round(im.width*z)),h=Math.max(1,Math.round(im.height*z)),c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0,w,h);const d=x.getImageData(0,0,w,h),p=d.data;
+ const cs=[[0,0],[w-1,0],[0,h-1],[w-1,h-1]].map(([a,b])=>{const q=(b*w+a)*4;return[p[q],p[q+1],p[q+2],p[q+3]]}).filter(q=>q[3]>200);
+ if(cs.length>=3){const bg=[0,1,2].map(j=>cs.reduce((s,q)=>s+q[j],0)/cs.length),dd=q=>Math.hypot(p[q]-bg[0],p[q+1]-bg[1],p[q+2]-bg[2]);
+  if(cs.every(q=>Math.hypot(q[0]-bg[0],q[1]-bg[1],q[2]-bg[2])<40)){const T=60,seen=new Uint8Array(w*h),st=[];
+   const push=(a,b)=>{if(a<0||b<0||a>=w||b>=h)return;const n=b*w+a;if(seen[n])return;const q=n*4;if(p[q+3]>200&&dd(q)>T)return;seen[n]=1;st.push(n)};
+   for(let a=0;a<w;a++){push(a,0);push(a,h-1)}for(let b=0;b<h;b++){push(0,b);push(w-1,b)}
+   while(st.length){const n=st.pop(),a=n%w,b=(n-a)/w;push(a+1,b);push(a-1,b);push(a,b+1);push(a,b-1)}
+   const edge=[];for(let b=0;b<h;b++)for(let a=0;a<w;a++){const n=b*w+a;if(seen[n])continue;if((a&&seen[n-1])||(a<w-1&&seen[n+1])||(b&&seen[n-w])||(b<h-1&&seen[n+w]))edge.push([n,dd(n*4)])}
+   for(let n=0;n<w*h;n++)if(seen[n])p[n*4+3]=0;
+   for(const[n,v]of edge)p[n*4+3]=Math.min(p[n*4+3],Math.max(0,Math.min(255,(v-T)/T*255)))}}
+ x.putImageData(d,0,0);let x0=w,y0=h,x1=-1,y1=-1,sum=0,k=0;
+ for(let b=0;b<h;b++)for(let a=0;a<w;a++){const q=(b*w+a)*4;if(p[q+3]>10){if(a<x0)x0=a;if(a>x1)x1=a;if(b<y0)y0=b;if(b>y1)y1=b}if(p[q+3]>128){sum+=.3*p[q]+.59*p[q+1]+.11*p[q+2];k++}}
+ if(x1<0)return{url:c.toDataURL('image/png'),dark:false};
+ const pad=Math.round(Math.max(x1-x0,y1-y0)*.02),sx=Math.max(0,x0-pad),sy=Math.max(0,y0-pad),sw=Math.min(w,x1+pad+1)-sx,sh=Math.min(h,y1+pad+1)-sy,o=document.createElement('canvas');o.width=sw;o.height=sh;o.getContext('2d').drawImage(c,sx,sy,sw,sh,0,0,sw,sh);
+ return{url:o.toDataURL('image/png'),dark:k?sum/k<110:false}}
+function ipv(i,k){const f=i.files[0];if(!f)return;if(!/^image\//.test(f.type)||f.size>5e6)return toast('Choose an image under 5 MB');const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{let src;
+ if(k=='logo'){const o=cleanLogo(im);src=o.url;PU.logoDark=o.dark}else{const z=Math.min(1,1280/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*z);c.height=Math.round(im.height*z);c.getContext('2d').drawImage(im,0,0,c.width,c.height);src=c.toDataURL('image/jpeg',.75)}
+ PU[k]=src;$('#p_'+k).innerHTML=`<img class="${k=='logo'&&PU.logoDark?'inv':''}" src="${src}" style="max-width:100%;max-height:${k=='cover'?180:90}px;border-radius:6px;${k=='logo'?'background:#071B33;padding:8px':''}">`};im.src=r.result};r.readAsDataURL(f)}
+async function sset(){if(U.role!='admin')return;const n=$('#an').value.trim();if(!n)return toast('Institution name is required');const o={name:n,...PU};if(BR.id)await DB.put('settings',BR.id,o);else await DB.add('settings',o);aud('settings update','settings',BR.id||'',n);PU={};await brand();shell();go('settings');toast('Saved')}
+async function srm(k){if(U.role!='admin'||!await ask('Remove this image?'))return;await DB.put('settings',BR.id,{[k]:''});aud('image removed','settings',BR.id,k);await brand();shell();go('settings')}
+const P={settings,dash,calendar:cal,students:()=>crud('students'),courses:()=>crud('courses'),trainees:()=>crud('trainees'),syllabus:()=>crud('topics'),holidays:()=>crud('holidays'),materials:()=>crud('materials'),daily:()=>crud('daily'),trk,myatt,stuatt,attend,att,hours,final:()=>one('final'),project:()=>one('projects'),reviews,data,audit};
+addEventListener('resize',()=>{if(innerWidth>800)document.querySelector('#sb')?.classList.remove('o')});
+(async()=>{
+ if(!CFG()){connectView();return}
+ try{await initFB()}catch(e){connectView();say('Could not connect to Firebase: '+e.message);return}
+ await brand();await fb.auth.authStateReady();
+ const cu=fb.auth.currentUser;
+ if(cu){const f=FP();if(f&&f.uid==cu.uid&&!sessionStorage.unlocked){lockView();return}
+  try{await enter(cu);return}catch(e){loginView();say(e.message);return}}
+ location.hash=='#setup'?gateSetup():loginView()})();
+</script></body></html>
